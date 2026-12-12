@@ -154,3 +154,37 @@ test('changing the password rotates the session', async (t) => {
   const relogin = await app.inject({ method: 'POST', url: '/api/login', payload: { username: 'carol', password: 'newpassword456' } });
   assert.equal(relogin.statusCode, 200);
 });
+
+test('研讨存档按登录会员隔离，重复保存去重，修改保留旧版本', async t => {
+  const { db, app } = await setup();
+  t.after(async () => { await app.close(); db.close(); });
+  async function signIn(username: string) {
+    await addUser(db, username, username, 'example123');
+    const response = await app.inject({
+      method: 'POST', url: '/api/login', payload: { username, password: 'example123' },
+    });
+    return { cookie: cookieFrom(response) };
+  }
+  const alice = await signIn('alice');
+  const bob = await signIn('bob');
+  const url = '/api/me/workshops';
+  const snapshot = {
+    problemId: 'P1', selectedCards: ['fes'], checkedPrompts: ['hardware'], leaders: { fes: '小组' },
+    canvas: { problem: '初稿', user: '', risk: '', evidence: '', solution: '', alternative: '', test: '' },
+  };
+  const payload = { username: 'alice', topic: '/bci', snapshot };
+  const save = () => app.inject({ method: 'POST', headers: alice, url, payload });
+  assert.equal((await app.inject({ url })).statusCode, 401);
+  assert.equal((await app.inject({ method: 'POST', headers: bob, url, payload })).statusCode, 409);
+  const first = (await save()).json().id;
+  assert.ok(first);
+  assert.equal((await save()).json().id, first);
+  snapshot.canvas.problem = '修订稿';
+  await save();
+  const versions = (await app.inject({ url, headers: alice })).json();
+  assert.deepEqual(versions.map((v: { problem: string }) => v.problem), ['修订稿', '初稿']);
+  assert.deepEqual((await app.inject({ url, headers: bob })).json(), []);
+  const detail = url + '/' + first;
+  assert.equal((await app.inject({ url: detail, headers: bob })).statusCode, 404);
+  assert.equal((await app.inject({ url: detail, headers: alice })).json().snapshot.canvas.problem, '初稿');
+});

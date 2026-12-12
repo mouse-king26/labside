@@ -67,7 +67,21 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
+export interface WorkshopRecord {
+  id: number;
+  topic: string;
+  createdAt: string;
+  problem: string;
+}
+
 export const api = {
+  records: () => request<WorkshopRecord[]>('/api/me/workshops'),
+  record: (id: number) => request<{ topic: string; snapshot: unknown }>('/api/me/workshops/' + id),
+  saveRecord: (username: string, topic: string, snapshot: unknown) =>
+    request<{id: number}>('/api/me/workshops', {
+      method: 'POST', body: JSON.stringify({username, topic, snapshot}),
+    }),
+
   login(username: string, password: string): Promise<{ ok: true }> {
     return request('/api/login', { method: 'POST', body: JSON.stringify({ username, password }) });
   },

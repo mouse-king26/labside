@@ -84,6 +84,7 @@ alice, bob
 - **后端**：Node.js + Fastify + better-sqlite3，JSON API，SQL 迁移脚本。
 - **数据库**：SQLite 单文件，核心表：
   - `users(username PRIMARY KEY, name, password_hash, role, created_at)`
+  - `workshop_records`：按登录会员和主题保存研讨版本。
   - `sessions(token, username, created_at)`
   - `activities(id, title, created_at)`
   - `grants(id, activity_id, username, reason, xp, created_at, revoked_at)`

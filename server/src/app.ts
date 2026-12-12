@@ -1,3 +1,4 @@
+import { registerRecords } from './records.js';
 import fs from 'node:fs';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import cookie from '@fastify/cookie';
@@ -204,6 +205,8 @@ export function buildApp(options: AppOptions): FastifyInstance {
       groups: grantGroups(db, user.username),
     };
   });
+
+  registerRecords(app, db, requireUser);
 
   if (options.webDist && fs.existsSync(options.webDist)) {
     app.register(fastifyStatic, { root: options.webDist, index: ['index.html'] });
