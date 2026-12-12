@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import styles from './styles.css?inline';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { api, setUnauthorizedHandler, type Me } from './api';
 import Layout from './components/Layout';
@@ -6,6 +7,8 @@ import CardPage from './pages/CardPage';
 import LoginPage from './pages/LoginPage';
 import SettingsPage from './pages/SettingsPage';
 import XpPage from './pages/XpPage';
+
+const Workshop = lazy(() => import('./workshop/App'));
 
 function Splash() {
   return (
@@ -29,14 +32,15 @@ export default function App() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <Splash />;
+  if (loading) return <><style>{styles}</style><Splash /></>;
 
   return (
     <BrowserRouter>
       {me ? (
         <Routes>
           <Route path="/login" element={<Navigate to="/" replace />} />
-          <Route element={<Layout me={me} />}>
+          <Route path="/activity" element={<Suspense fallback={<Splash />}><Workshop username={me.username} /></Suspense>} />
+          <Route element={<><style>{styles}</style><Layout me={me} /></>}>
             <Route index element={<CardPage me={me} />} />
             <Route path="xp" element={<XpPage />} />
             <Route
@@ -48,7 +52,7 @@ export default function App() {
         </Routes>
       ) : (
         <Routes>
-          <Route path="/login" element={<LoginPage onLogin={setMe} />} />
+          <Route path="/login" element={<><style>{styles}</style><LoginPage onLogin={setMe} /></>} />
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       )}

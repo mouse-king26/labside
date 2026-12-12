@@ -8,6 +8,7 @@ interface LayoutProps {
 
 const NAV = [
   { to: '/', label: '身份卡', end: true },
+  { to: '/activity', label: '活动', end: false },
   { to: '/xp', label: '经验细则', end: false },
   { to: '/settings', label: '设置', end: false },
 ];

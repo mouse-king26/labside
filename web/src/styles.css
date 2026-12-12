@@ -1254,3 +1254,4 @@ input {
     transition-duration: 0.01ms !important;
   }
 }
+@media (max-width: 420px) { .nav__link { padding-inline: 6px; } .site-header__inner { gap: 6px; } .header-face { display: none; } }
