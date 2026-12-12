@@ -34,3 +34,8 @@ test('level thresholds are inclusive and capped at IPO', () => {
   assert.equal(levelFor(15).remaining, 5);
   assert.equal(levelFor(15).ratio, 0.5);
 });
+
+test('accepts a Chinese name as username and rejects duplicate names', () => {
+  assert.equal(parseAccountsFile('张三,张三')[0]?.username, '张三');
+  assert.throws(() => parseAccountsFile('张三,张三\n李四,张三'), InputError);
+});

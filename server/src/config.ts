@@ -13,7 +13,7 @@ function env(name: string): string | undefined {
 }
 
 export const config = {
-  host: env('HOST') ?? '0.0.0.0',
+  host: env('HOST') ?? (path.basename(here) === 'src' ? '127.0.0.1' : '0.0.0.0'),
   port: Number(env('PORT') ?? 3000),
   dbPath: env('LABSIDE_DB') ?? path.join(projectRoot, 'data', 'labside.db'),
   migrationsDir: path.join(serverRoot, 'migrations'),
