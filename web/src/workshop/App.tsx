@@ -210,7 +210,7 @@ export default function Workshop({ username }: { username: string }) {
             <button key={id} onClick={() => goTo(id!)}><span>0{index + 1}</span>{label}</button>
           ))}
         </nav>
-        <Link className="back-card" to="/">← 身份卡</Link>
+        <Link className="back-card" to="/activity">← 创业营</Link>
         <button className="mobile-menu icon-button" onClick={() => setMobileMenu(!mobileMenu)} aria-label="打开导航">{mobileMenu ? <X size={21} /> : <Menu size={21} />}</button>
       </header>
 

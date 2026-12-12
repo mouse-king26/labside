@@ -86,6 +86,11 @@ export default function CardPage({ me }: CardPageProps) {
         </div>
       </article>
 
+      <div className="notice-card">
+        <strong>LabSide 创业营</strong>
+        <Link to="/activity">进入活动与我的记录 →</Link>
+      </div>
+
       {!role ? (
         <div className="notice-card">
           还没有选择角色，身份卡少了点个性。

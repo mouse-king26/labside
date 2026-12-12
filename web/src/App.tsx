@@ -1,6 +1,6 @@
 import styles from './styles.css?inline';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { api, setUnauthorizedHandler, type Me } from './api';
 import Layout from './components/Layout';
 import CardPage from './pages/CardPage';
@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage';
 import SettingsPage from './pages/SettingsPage';
 import XpPage from './pages/XpPage';
 
+const Brain = lazy(() => import('./workshop/App'));
 const Camp = lazy(() => import('./camp/Camp'));
 const Workshop = lazy(() => import('./camp/Workshop'));
 import { topics } from './camp/topics';
@@ -30,6 +31,18 @@ function Splash() {
   );
 }
 
+function ReturnToActivity() {
+  const { state } = useLocation();
+  const target = state?.from;
+  const allowed = ['/activity', ...topics.map(topic => '/activity' + topic.path)];
+  return <Navigate to={allowed.includes(target) ? target : '/'} replace />;
+}
+
+function SignIn() {
+  const { pathname } = useLocation();
+  return <Navigate to="/login" state={{ from: pathname }} replace />;
+}
+
 export default function App() {
   const [me, setMe] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
@@ -49,8 +62,9 @@ export default function App() {
     <BrowserRouter>
       {me ? (
         <Routes>
-          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route path="/login" element={<ReturnToActivity />} />
           <Route path="/activity" element={<Suspense fallback={<Splash />}><Camp /></Suspense>} />
+          <Route path="/activity/bci" element={<Suspense fallback={<Splash />}><Brain key={me.username} username={me.username} /></Suspense>} />
           {workshopRoutes.map(({ topic, material }) => (
             <Route
               key={topic.path}
@@ -75,7 +89,7 @@ export default function App() {
       ) : (
         <Routes>
           <Route path="/login" element={<><style>{styles}</style><LoginPage onLogin={setMe} /></>} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<SignIn />} />
         </Routes>
       )}
     </BrowserRouter>

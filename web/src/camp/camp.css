@@ -6,7 +6,21 @@
 }
 .camp a { text-decoration: none; }
 .camp header { border-bottom: 1px solid var(--line); padding: 19px 0; margin-bottom: 8px; }
-.camp header > a { gap: 10px; font-weight: 750; font-size: 20px; color: var(--ink); }
+.camp .return-card {
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid #9abeb5;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 14px;
+  font-weight: 650;
+  box-shadow: 0 2px 3px #123e3310;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.camp .return-card:hover { background: #d3eae3; border-color: var(--teal); }
+.camp .return-card:active { transform: translateY(1px); box-shadow: none; }
 .camp header svg { color: var(--teal); }
 .camp header button { border-radius: 30px; }
 .camp header button svg { color: inherit; }
@@ -48,7 +62,7 @@
 .camp footer p { margin-top: 16px; }
 
 /* 创业营工具类（labside 主站样式重置过 button，这里恢复） */
-.camp .page-width { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+.camp.page-width { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
 .camp .button { min-height: 43px; padding: 10px 18px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-size: 13px; font-weight: 650; cursor: pointer; transition: .2s ease; text-decoration: none; border-radius: 3px; }
 .camp .button.primary { background: var(--ink); color: var(--paper); }
 .camp .button.primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
@@ -101,7 +115,6 @@
 }
 @media(max-width:560px) {
   .topic-list, .camp ol { grid-template-columns: 1fr; }
-  .camp header > a { font-size: 16px; gap: 4px; }
   .camp header button { padding: 8px 12px; }
   .camp-lead h1 { font-size: 10vw; }
   .camp-lead p { font-size: 14px; }
@@ -118,3 +131,9 @@
 .my-activity { margin-top:44px; padding:24px; border-radius:16px; background:white; border:1px solid var(--line); }
 .my-activity h2 { margin-bottom:10px; }
 .my-activity a { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding-top:14px; margin-top:14px; border-top:1px solid var(--line); color:var(--teal-dark); font-size:14px; }
+@media(max-width:600px) {
+  .camp.page-width { width:calc(100% - 32px); }
+  .camp .return-card { padding-inline: 12px; gap: 6px; }
+  .camp header .button { padding:8px; font-size:12px; }
+  .camp header svg { width:17px; }
+}

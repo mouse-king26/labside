@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Layers3 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { api, type WorkshopRecord } from '../api';
 import { topics } from './topics';
 import camp from './camp.css?inline';
@@ -27,9 +27,10 @@ export default function Camp() {
   }, []);
 
   return <div className="camp page-width">
+    <title>LabSide 创业营 · 会员活动</title>
     <style>{campStyles}</style>
     <header>
-      <Link to="/activity"><Layers3 size={29}/> LabSide 创业营</Link>
+      <Link className="return-card" to="/"><ArrowLeft size={18} aria-hidden="true"/>返回身份卡</Link>
       <nav><a href="#topics">科技主题</a><a href="#process">研讨流程</a><a href="#references">资料说明</a></nav>
       <button className="button primary" onClick={() => registration.current?.showModal()}>
         报名待开放 <ArrowUpRight size={16}/>
@@ -37,8 +38,8 @@ export default function Camp() {
     </header>
     <main>
       <section className="camp-lead">
-        <h1>从前沿科技，<wbr/>到<span>真实创业</span></h1>
-        <p>面向大学生与科技创业团队的跨学科研讨营。选择一个方向，和队友一起读论文、拆解真实场景，设计第一次创业实验。</p>
+        <h1>LabSide <span>创业营</span></h1>
+        <p>第一次读论文？从一个生活问题开始，看懂一张表，再和队友设计一个能在 7 天内完成的小实验。</p>
       </section>
       <section id="topics" className="topic-list" aria-label="科技主题">
         {topics.map(topic => <button key={topic.path} onClick={() => navigate('/activity' + topic.path)} style={{'--accent':topic.color} as React.CSSProperties}>
