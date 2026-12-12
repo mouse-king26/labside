@@ -8,7 +8,18 @@ import LoginPage from './pages/LoginPage';
 import SettingsPage from './pages/SettingsPage';
 import XpPage from './pages/XpPage';
 
-const Workshop = lazy(() => import('./workshop/App'));
+const Camp = lazy(() => import('./camp/Camp'));
+const Workshop = lazy(() => import('./camp/Workshop'));
+import { topics } from './camp/topics';
+import { world as worldMaterial } from './camp/data/world';
+import { robot as robotMaterial } from './camp/data/robot';
+import { energy as energyMaterial } from './camp/data/energy';
+
+const workshopRoutes = [
+  { topic: topics[1]!, material: worldMaterial },
+  { topic: topics[2]!, material: robotMaterial },
+  { topic: topics[3]!, material: energyMaterial },
+];
 
 function Splash() {
   return (
@@ -39,7 +50,18 @@ export default function App() {
       {me ? (
         <Routes>
           <Route path="/login" element={<Navigate to="/" replace />} />
-          <Route path="/activity" element={<Suspense fallback={<Splash />}><Workshop username={me.username} /></Suspense>} />
+          <Route path="/activity" element={<Suspense fallback={<Splash />}><Camp /></Suspense>} />
+          {workshopRoutes.map(({ topic, material }) => (
+            <Route
+              key={topic.path}
+              path={'/activity' + topic.path}
+              element={
+                <Suspense fallback={<Splash />}>
+                  <Workshop username={me.username} topic={topic} material={material} />
+                </Suspense>
+              }
+            />
+          ))}
           <Route element={<><style>{styles}</style><Layout me={me} /></>}>
             <Route index element={<CardPage me={me} />} />
             <Route path="xp" element={<XpPage />} />

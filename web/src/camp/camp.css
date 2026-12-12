@@ -1,0 +1,115 @@
+.camp { min-height: 100vh; display: flex; flex-direction: column; }
+.camp header, .camp header a, .camp nav, .camp .caption h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.camp a { text-decoration: none; }
+.camp header { border-bottom: 1px solid var(--line); padding: 19px 0; margin-bottom: 8px; }
+.camp header > a { gap: 10px; font-weight: 750; font-size: 20px; color: var(--ink); }
+.camp header svg { color: var(--teal); }
+.camp header button { border-radius: 30px; }
+.camp header button svg { color: inherit; }
+.camp nav { gap: 36px; font-size: 14px; }
+.camp nav a:hover { color: var(--teal); }
+.camp-lead { padding: clamp(44px,5vw,80px) 0 48px; text-align: center; }
+.camp-lead h1 { font: 650 clamp(36px,5.1vw,76px)/1.3 var(--serif); letter-spacing: -.04em; text-wrap: balance; }
+.camp-lead span { color: var(--teal); }
+.camp p { color: var(--muted); line-height: 1.85; font-size: 15px; }
+.camp-lead p { max-width: 580px; margin: 20px auto 0; font-size: 16px; text-wrap: balance; }
+.topic-list, .camp ol { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+.topic-list button {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  display: block;
+}
+.topic-list button:hover { transform: translateY(-5px); box-shadow: 0 15px 35px #0b282218; }
+.cover { aspect-ratio: 1.24; background: url('./topics.png') 0 0 / 200% auto; background-position-y: 8%; }
+.topic-list button:nth-child(even) .cover { background-position-x: 100%; }
+.topic-list button:nth-child(n+3) .cover { background-position-y: 92%; }
+.caption { padding: 20px 22px 25px; }
+.caption small { font: 600 11px monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.camp h2 { font: 600 30px/1.4 var(--serif); }
+.caption h2 { margin: 5px 0 10px; }
+.caption svg { color: var(--accent); }
+.camp #process, .camp footer { padding: 46px 0; margin-top: 65px; border-top: 1px solid var(--line); }
+.camp ol { margin-top: 28px; }
+.camp h3 { font-weight: 650; margin-bottom: 10px; font-size: 18px; }
+.camp h3 span { font: 14px monospace; color: var(--teal); margin-right: 15px; }
+.camp footer { margin: 0; }
+.camp footer p { margin-top: 16px; }
+
+/* 创业营工具类（labside 主站样式重置过 button，这里恢复） */
+.camp .page-width { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+.camp .button { min-height: 43px; padding: 10px 18px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-size: 13px; font-weight: 650; cursor: pointer; transition: .2s ease; text-decoration: none; border-radius: 3px; }
+.camp .button.primary { background: var(--ink); color: var(--paper); }
+.camp .button.primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+.camp .registration { margin: auto; width: min(420px, 90vw); padding: 32px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); }
+.camp .registration::backdrop { background: #061e19a8; }
+.camp .registration h2 { font: 600 28px var(--serif); }
+.camp .registration p { margin-block: 18px 24px; line-height: 1.8; color: var(--muted); }
+
+/* 通用研讨页（workshop）样式 */
+.workshop {
+  --teal-dark: color-mix(in srgb, var(--teal) 75%, black);
+  --teal-soft: color-mix(in srgb, var(--teal) 10%, white);
+  --ink: color-mix(in srgb, var(--teal) 30%, #101318);
+  --paper: color-mix(in srgb, var(--teal) 4%, white);
+  --surface: white;
+  --muted: #515863;
+  --line: color-mix(in srgb, var(--teal) 22%, white);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.workshop .brand { text-decoration: none; }
+.workshop .loop-wrap::before { background: radial-gradient(ellipse,var(--teal-soft),transparent 74%); }
+.workshop .brief-contents { flex-wrap: wrap; margin-bottom: 24px; }
+.workshop .brief-contents button { font-size: 13px; white-space: normal; text-align: left; }
+.chapter {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.3fr;
+  gap: 32px;
+  align-items: start;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.9;
+}
+.chapter h3 { font: 600 23px/1.5 var(--serif); }
+.chapter aside { font-size: 14px; padding: 16px; background: var(--teal-soft); }
+.workshop .reading-slot > div, .workshop .benchmark-content { min-width: 0; }
+.workshop .reading-slot input { width: 100%; font-size: 13px; border-bottom: 1px solid var(--line); }
+.workshop .benchmark-content a { display: flex; font-size: 13px; }
+.workshop .table-scroll td { white-space: normal; min-width: 100px; }
+.workshop .tech-card > p { font-size: 14px; }
+.workshop .save-error { position: fixed; bottom: 0; background: #962e19; color: white; padding: 12px; z-index: 160; }
+.workshop .print-answer { display: none; }
+@media(max-width:1050px) {
+  .topic-list, .camp ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:800px) {
+  .camp nav { display: none; }
+  .chapter { grid-template-columns: 1fr; gap: 14px; }
+}
+@media(max-width:560px) {
+  .topic-list, .camp ol { grid-template-columns: 1fr; }
+  .camp header > a { font-size: 16px; gap: 4px; }
+  .camp header button { padding: 8px 12px; }
+  .camp-lead h1 { font-size: 10vw; }
+  .camp-lead p { font-size: 14px; }
+  .caption { padding: 14px 20px 20px; }
+  .workshop .hero .hero-copy h1 { font-size: 13vw; }
+}
+@media print {
+  .workshop .save-error, .workshop .canvas-field textarea { display: none; }
+  .workshop .print-answer { display: block; white-space: pre-wrap; font-weight: 400; }
+  .workshop { overflow: visible; }
+}
