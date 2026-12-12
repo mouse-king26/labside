@@ -9,3 +9,5 @@ web/src/camp/data/*
 *.db-shm
 credentials-*.csv
 .env
+
+members.json

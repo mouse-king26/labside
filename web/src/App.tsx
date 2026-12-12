@@ -38,6 +38,11 @@ function ReturnToActivity() {
   return <Navigate to={allowed.includes(target) ? target : '/'} replace />;
 }
 
+const oldPaths = [
+  <Route key="camp" path="/labside" element={<Navigate to="/activity" replace />} />,
+  ...topics.map(t => <Route key={t.path} path={t.path} element={<Navigate to={'/activity'+t.path} replace />} />),
+];
+
 function SignIn() {
   const { pathname } = useLocation();
   return <Navigate to="/login" state={{ from: pathname }} replace />;
@@ -62,6 +67,7 @@ export default function App() {
     <BrowserRouter>
       {me ? (
         <Routes>
+          {oldPaths}
           <Route path="/login" element={<ReturnToActivity />} />
           <Route path="/activity" element={<Suspense fallback={<Splash />}><Camp /></Suspense>} />
           <Route path="/activity/bci" element={<Suspense fallback={<Splash />}><Brain key={me.username} username={me.username} /></Suspense>} />
@@ -88,6 +94,7 @@ export default function App() {
         </Routes>
       ) : (
         <Routes>
+          {oldPaths}
           <Route path="/login" element={<><style>{styles}</style><LoginPage onLogin={setMe} /></>} />
           <Route path="*" element={<SignIn />} />
         </Routes>

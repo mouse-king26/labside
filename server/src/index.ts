@@ -1,8 +1,16 @@
+import path from 'node:path';
+import { provision } from './provision.js';
 import { config } from './config.js';
 import { getDb } from './db.js';
 import { buildApp } from './app.js';
 
 const db = getDb();
+try {
+  const count = provision(db, path.join(path.dirname(config.dbPath), 'members.json'));
+  if (count) console.log('Added accounts:', count);
+} catch {
+  console.error('Member import failed. Check private members.json and volume permissions.');
+}
 const app = buildApp({
   db,
   webDist: config.webDist,

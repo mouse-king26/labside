@@ -79,7 +79,7 @@ export function useProgress(username: string, topic: string) {
   const key = 'labside:v2:' + JSON.stringify(username) + ':' + topic
   const [initial] = useState(() => readDraft(key, username, topic))
   const [selectedCards, setSelectedCards] = useState(initial?.selectedCards ?? [])
-  const [problemId, setProblemId] = useState(initial?.problemId ?? 'P1')
+  const [problemId, setProblemId] = useState(initial?.problemId ?? (topic === '/bci' ? '' : 'P1'))
   const [checkedPrompts, setCheckedPrompts] = useState(initial?.checkedPrompts ?? [])
   const [leaders, setLeaders] = useState(initial?.leaders ?? {})
   const [canvas, setCanvas] = useState(initial?.canvas ?? emptyCanvas)
