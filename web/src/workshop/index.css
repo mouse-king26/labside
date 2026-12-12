@@ -5,6 +5,8 @@ svg,img { display: block; }
 .back-card { white-space: nowrap; font-size: 14px; text-decoration: none; margin-left: auto; }
 .back-card:hover { text-decoration: underline; }
 
+
+
 :root {
   --paper: oklch(0.978 0.008 171);
   --surface: oklch(0.995 0.003 160);
@@ -20,7 +22,7 @@ svg,img { display: block; }
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+html { scroll-behavior: auto; scroll-padding-top: 0; }
 body {
   margin: 0;
   min-width: 320px;

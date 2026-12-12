@@ -16,6 +16,13 @@ export type TechCard = {
   title: string
   subtitle: string
   summary: string
+  plain: {
+    what: string
+    advantage: string
+    drawback: string
+    solves: string
+    factsNote: string
+  }
   status: string
   accent: string
   facts: { label: string; value: string }[]
@@ -187,9 +194,129 @@ export const sources: Source[] = [
     kind: '同行评审',
     url: 'https://cmab.yiigle.com/uploads/guide_html/%E4%B8%AD%E5%9B%BD%E8%84%91%E5%8D%92%E4%B8%AD%E6%97%A9%E6%9C%9F%E5%BA%B7%E5%A4%8D%E6%B2%BB%E7%96%97%E6%8C%87%E5%8D%97.html',
   },
+  {
+    id: 'S21',
+    title: 'Motor neurone disease: assessment and management (NG42)',
+    publisher: '英国国家卫生与临床优化研究所（NICE）',
+    year: '2016，持续更新',
+    kind: '官方文档',
+    url: 'https://www.nice.org.uk/guidance/ng42/chapter/Recommendations',
+  },
+  {
+    id: 'S22',
+    title: '辅助与替代沟通中的脑机接口：系统综述',
+    publisher: 'Frontiers in Human Neuroscience',
+    year: '2022',
+    kind: '同行评审',
+    url: 'https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2022.952380/full',
+  },
+  {
+    id: 'S23',
+    title: '眼动及其他接入方式用于辅助沟通：系统综述',
+    publisher: 'PubMed Central',
+    year: '2023',
+    kind: '同行评审',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10455505/',
+  },
+  {
+    id: 'S24',
+    title: 'Epilepsy',
+    publisher: '世界卫生组织（WHO）',
+    year: '持续更新',
+    kind: '官方文档',
+    url: 'https://www.who.int/news-room/fact-sheets/detail/epilepsy',
+  },
+  {
+    id: 'S25',
+    title: 'Automated seizure detection using wearable devices: A clinical practice guideline',
+    publisher: 'ILAE / IFCN · Clinical Neurophysiology',
+    year: '2021',
+    kind: '同行评审',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/33666944/',
+  },
+  {
+    id: 'S26',
+    title: 'Epilepsies in children, young people and adults (NG217)',
+    publisher: '英国国家卫生与临床优化研究所（NICE）',
+    year: '2022，持续更新',
+    kind: '官方文档',
+    url: 'https://www.nice.org.uk/guidance/ng217/chapter/Recommendations',
+  },
+  {
+    id: 'S27',
+    title: 'Consumer sleep technology: an American Academy of Sleep Medicine position statement',
+    publisher: '美国睡眠医学学会（AASM）',
+    year: '2018',
+    kind: '官方文档',
+    url: 'https://aasm.org/advocacy/position-statements/consumer-sleep-technology/',
+  },
+  {
+    id: 'S28',
+    title: 'AASM clinical practice guideline: use of actigraphy',
+    publisher: '美国睡眠医学学会（AASM）',
+    year: '2018',
+    kind: '官方文档',
+    url: 'https://aasm.org/actigraphy-guideline-release/',
+  },
+  {
+    id: 'S29',
+    title: '非侵入脑刺激、闭环声音与睡眠：综述原文入口',
+    publisher: 'PubMed Central',
+    year: '2025',
+    kind: '同行评审',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12426730/',
+  },
+  {
+    id: 'S30',
+    title: 'Drowsy Driving',
+    publisher: '美国国家公路交通安全管理局（NHTSA）',
+    year: '持续更新',
+    kind: '官方文档',
+    url: 'https://www.nhtsa.gov/risky-driving/drowsy-driving',
+  },
+  {
+    id: 'S31',
+    title: 'Reduce Fatigue and Related Incidents',
+    publisher: '美国国家职业安全卫生研究所（NIOSH）',
+    year: '持续更新',
+    kind: '官方文档',
+    url: 'https://www.cdc.gov/niosh/newsroom/feature/reduce-fatigue.html',
+  },
+  {
+    id: 'S32',
+    title: '驾驶疲劳检测方法综述：图像、生理、车辆行为与多模态',
+    publisher: 'PubMed Central',
+    year: '2022',
+    kind: '同行评审',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8914892/',
+  },
+  {
+    id: 'S33',
+    title: 'Unlocking high-quality teaching: Using formative assessment and feedback',
+    publisher: '经济合作与发展组织（OECD）',
+    year: '2025',
+    kind: '官方文档',
+    url: 'https://www.oecd.org/en/publications/unlocking-high-quality-teaching_f5b82176-en/full-report/using-formative-assessment-and-feedback_189fb6dc.html',
+  },
+  {
+    id: 'S34',
+    title: 'Metacognition and Self-regulated Learning: Guidance Report',
+    publisher: 'Education Endowment Foundation（EEF）',
+    year: '2025',
+    kind: '官方文档',
+    url: 'https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/metacognition/metacognition-and-self-regulated-learning_guidance-report.v.2.4.0.pdf',
+  },
+  {
+    id: 'S35',
+    title: 'Neurofeedback for Attention-Deficit/Hyperactivity Disorder: Systematic Review and Meta-Analysis',
+    publisher: 'JAMA Psychiatry',
+    year: '2024',
+    kind: '同行评审',
+    url: 'https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2827733',
+  },
 ]
 
-export const cards: TechCard[] = [
+const baseCards: Omit<TechCard, 'plain'>[] = [
   {
     id: 'eeg-tcnet', index: 'A01', category: '解码算法', title: 'EEG-TCNet', subtitle: '轻量运动想象分类',
     summary: '用时间卷积压缩模型规模，适合讨论“低算力是否足以支撑实时反馈”。',
@@ -370,6 +497,95 @@ export const cards: TechCard[] = [
   },
 ]
 
+const plainExplanations: Record<string, TechCard['plain']> = {
+  'eeg-tcnet': {
+    what: '让电脑从脑电信号里猜出患者想做哪种动作，而且需要的计算比较少。',
+    advantage: '模型小、计算少，更有机会装进床旁或便携设备，不必一直依赖网络。',
+    drawback: '测试对象不是脑卒中患者；换一个人或第二天再用，表现可能下降，需要重新校准。',
+    solves: '帮助识别患者是否正在尝试运动，以便及时给出机械或电刺激反馈。',
+    factsNote: '77.34% 只表示在特定测试中，大约每 100 次能猜对 77 次，不代表康复有效率。4.27k 是模型参数数量，用来说明模型较小。',
+  },
+  riemannian: {
+    what: '不依赖很大的神经网络，而是比较脑电信号的整体特征，判断患者想做什么动作。',
+    advantage: '通常需要的数据和计算更少，适合作为一个简单、实用的对照方案。',
+    drawback: '并不是拿来就能用；电极接触不好、换人换天仍可能影响结果，患者身上的表现还要另做验证。',
+    solves: '用较低成本完成运动意图识别，也能检验复杂模型多花的钱和电是否值得。',
+    factsNote: '74.77% 同样只是公开数据上的分类结果。30 条流水线、36 个数据集说明它经历过多种复现比较，不等于在所有患者和场景中都稳定。',
+  },
+  tpct: {
+    what: '用一个更大的 AI 模型分析脑电信号，猜出患者想做哪种动作。',
+    advantage: '在同一张对照表里准确率更高，可以用来看看“更复杂的模型能多猜对多少”。',
+    drawback: '模型和计算量都大得多；在一种嵌入式算力假设下可能要算很久，难以跟上即时反馈。',
+    solves: '适合当高性能对照，帮助判断多出来的准确率是否值得更贵的硬件和更长的等待。',
+    factsNote: '88.87% 不是患者康复有效率。约 50 秒只是在特定低算力假设下的估算，不是所有电脑都要这么久，但足以提醒我们先测实际设备。',
+  },
+  cyton: {
+    what: '一块开放式脑电采集板，能把头部 8 个位置的信号送进电脑，电极和程序可以自己搭配。',
+    advantage: '接口开放，方便查看数据和修改原型，适合快速搭出第一条采集链路。',
+    drawback: '电极、外壳和使用流程要自己搭；扩展到 16 通道后采样率会下降，也不是直接可用于临床的完整设备。',
+    solves: '帮助小组快速验证“采集脑电—识别意图—触发反馈”这条链能不能跑通。',
+    factsNote: '8 通道指 8 个采集位置，不是 8 种功能。250 Hz 指每秒记录 250 次；24 bit 是信号数字化精度，不能当成识别准确率。',
+  },
+  gnautilus: {
+    what: '一套戴在头上的无线脑电采集系统，可以选 8、16、32 或 64 个采集位置。',
+    advantage: '配置选择多、采样速度较高，适合需要较完整脑电信息的科研采集。',
+    drawback: '电极越多，准备和清洁通常越复杂；64 通道时采样率会下降，无线也不等于在家庭里一定好用。',
+    solves: '在治疗室采集更多位置的脑电，并检验增加采集位置是否真的让训练更好。',
+    factsNote: '500 Hz 只适用于部分通道配置，不能和 64 通道拼成一套“最高参数”。通道更多也不自动等于患者恢复更好。',
+  },
+  epocx: {
+    what: '一套较便携的无线脑电帽，用盐水电极接触头皮，采集 14 个位置的信号。',
+    advantage: '设备集成度较高，可用蓝牙连接，适合带到不同研究或训练场景。',
+    drawback: '盐水准备、头发和运动都会影响信号；厂商不把它作为诊断设备，便携也不代表患者能独立佩戴。',
+    solves: '探索较灵活的脑电采集和交互方式，尤其适合研究移动使用与训练记录。',
+    factsNote: '14 + 2 中后两个是参考电极，不能简单说成 16 个测量通道。约 9 小时是标称续航，不等于能连续稳定解码 9 小时。',
+  },
+  dsi24: {
+    what: '一套使用干电极的无线脑电帽，不需要像湿电极那样额外涂导电介质。',
+    advantage: '减少部分准备步骤，并提供蓝牙和多种数据接口，便于接入训练软件。',
+    drawback: '干电极仍可能压痛、滑动或受头发影响；戴着方便不代表信号一定好，也不代表患者能自己操作。',
+    solves: '尝试缩短每次训练前的准备时间，减轻治疗师或照护者的操作负担。',
+    factsNote: '21 + 3 指 21 个主要采集通道和 3 个辅助通道。标称约 10 米不是隔墙实测距离，续航长短也不等于有效采集时长。',
+  },
+  implant: {
+    what: '通过手术把微小电极放到脑部附近采集信号，与戴在头外的非植入设备是两条不同路线。',
+    advantage: '离神经信号来源更近，有机会获得更清楚、更丰富的信息。',
+    drawback: '要承担手术、散热、供电、封装、寿命和长期随访等问题；用于严重瘫痪研究的结果不能直接当成卒中康复证据。',
+    solves: '只有在头外设备确实无法满足关键需求时，才值得研究它是否能带来足够大的额外价值。',
+    factsNote: '1024 个电极不代表 1024 种功能，更不代表疗效。临床研究中的设备也不是已经上市、可以常规使用的康复产品。',
+  },
+  fes: {
+    what: '电脑判断患者正在尝试动手时，用电刺激让目标肌肉收缩，让“想动、动作、感觉”尽量同时发生。',
+    advantage: '即使患者很难主动做出明显动作，也有机会把运动意图和真实感觉反馈配对。',
+    drawback: '研究样本还较小；刺激强度、皮肤、疲劳和禁忌证都要由专业人员管理，不能保证人人有效。',
+    solves: '为严重手无力患者增加一种主动参与训练的方式，也可研究如何减少设置和校准负担。',
+    factsNote: '27 人是这项研究的总人数，不代表所有患者。6 周干预和 6–12 个月随访是研究安排，不是可以直接照搬的治疗处方。',
+  },
+  orthosis: {
+    what: '识别到患者想动手的信号后，让手部机械装置帮忙张开或活动手指。',
+    advantage: '患者即使自己动不了，也能看到并感觉到手部动作，把意图与外部动作联系起来。',
+    drawback: '尺寸、穿脱、关节对齐、夹压和急停都要验证；研究人数较少，而且两组都同时接受物理治疗。',
+    solves: '辅助严重手无力患者完成训练动作，也可围绕更轻、更易穿脱的家庭设备做创新。',
+    factsNote: '32 人分成两组，每组 16 人，用来比较不同触发方式。两组都接受相同物理治疗，所以不能把全部改善都归给机械装置。',
+  },
+  wireless: {
+    what: '无线像“路”，负责搬运数据；LSL 像“统一时钟”，负责给数据标时间并对齐不同设备。',
+    advantage: '能把脑电、算法和反馈设备放到同一条时间线上，集中记录，事后检查哪里出了问题。',
+    drawback: '无线仍可能丢包、延迟或断连；LSL 也不会自动修好采集慢、屏幕慢或算法算得慢。',
+    solves: '帮助确认反馈究竟何时发生，发现延迟、丢包和设备时间不一致，让闭环更容易排查。',
+    factsNote: '网络理论速度不是整套设备的实际延时。有了时间戳也不代表每次刺激都完全同步，仍要实测丢包、抖动和断连恢复。',
+  },
+  edge: {
+    what: '把计算放在脑电设备、手机或床旁电脑上，而不是全部交给远端服务器，并一起考虑电量、速度和发热。',
+    advantage: '核心训练有机会在断网时继续，减少对网络的依赖，也更容易控制数据放在哪里。',
+    drawback: '本地芯片可能让设备更大、更热、更费电；模型能运行，不等于整套设备能舒适、稳定地使用。',
+    solves: '决定计算放在哪里、设备做多大、电池用多久，让便携或居家闭环真正跑得起来。',
+    factsNote: '4.27k 与 7.78M 是在比较模型大小，6.8 MMAC 与 1.73 GMAC 是在比较计算量；它们都不能直接换算成功耗或实际等待时间。',
+  },
+}
+
+export const cards: TechCard[] = baseCards.map((card) => ({ ...card, plain: plainExplanations[card.id]! }))
+
 export const algorithmRows = [
   ['EEGNet（复现）', '72.40%', '2.63k', '13.1 MMAC', '396 kB'],
   ['Shallow ConvNet（复现）', '74.31%', '47.3k', '63.0 MMAC', '1013 kB'],
@@ -380,36 +596,6 @@ export const algorithmRows = [
   ['CNN++', '81.10%', '240k', '96.4 MMAC', '499 kB'],
   ['TPCT', '88.87%', '7.78M', '1.73 GMAC', '524 kB'],
   ['Variable EEG-TCNet', '83.84%', '最大 20.5k', '12.1 MMAC', '792 kB'],
-]
-
-export const problems = [
-  {
-    id: 'P1', number: '01', title: '反馈可信度',
-    short: '如何让患者和治疗师知道一次训练是否真正跟随意图？',
-    context: '设备可能输出动作，但信号质量、解码置信度、伪迹和触发原因并不透明。患者看见手动了，却未必理解自己是否参与。',
-    users: '慢性期上肢运动障碍患者 · 康复治疗师',
-    assumption: '可解释的实时反馈会提高主动参与和训练质量。',
-    cardIds: ['eeg-tcnet', 'riemannian', 'fes'],
-    questions: ['如果更简单的随机 FES 也能完成任务，为什么还需要 BCI？', '患者与治疗师分别需要看到什么反馈？', '一次“有效试次”如何定义，谁来定义？'],
-  },
-  {
-    id: 'P2', number: '02', title: '准备与校准',
-    short: '如何降低佩戴、校准、清洁和跨日重训的人员成本？',
-    context: '实验中的准确率常建立在严格准备之上。真实治疗还包含摆位、电极接触、头发处理、患者教学、清洁和异常排查。',
-    users: '治疗师 · 照护者 · 需要反复训练的患者',
-    assumption: '减少非训练时间会提升治疗室周转或家庭训练依从性。',
-    cardIds: ['dsi24', 'epocx', 'riemannian'],
-    questions: ['每次节省的是谁的时间？每次训练节省多少分钟？', '干电极和少通道会牺牲什么？', '跨人、跨日性能下降如何发现与处理？'],
-  },
-  {
-    id: 'P3', number: '03', title: '院内外连续性',
-    short: '如何设计家庭场景下可运行、可停止、可追踪的轻量闭环？',
-    context: '家庭环境有网络波动、照护者操作差异、空间限制和缺少专业监督等问题。实验室里的完整设备链不一定能原样搬回家。',
-    users: '居家康复患者 · 家庭照护者 · 远程治疗师',
-    assumption: '离线可用与远程可追踪，比堆叠更多功能更重要。',
-    cardIds: ['edge', 'wireless', 'orthosis'],
-    questions: ['哪些步骤可以无网络完成？哪些必须远程监督？', '断连、低置信度和误触发时怎样进入安全状态？', '远程治疗师看到的记录能否支持下一次调整？'],
-  },
 ]
 
 export const promptGroups = [

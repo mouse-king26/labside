@@ -94,6 +94,8 @@ function TechModal({ material, card, onClose, selected, onToggle }: { material: 
         </header>
         <div className="modal-scroll">
           <p className="modal-lead">{card.summary}</p>
+          <div className="modal-section"><h4>读数字前，先问一句</h4><p>{card.prompts[0]}</p>
+          <p>在下方原文找到测试对象、对照方案和测量单位。说不清条件的数字，先在画布标注“待实测”。</p></div>
           <div className="fact-grid">
             {card.facts.map((fact) => <div className="fact" key={fact.label}><span>{fact.label}</span><strong>{fact.value}</strong></div>)}
           </div>
@@ -152,14 +154,15 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
   const [mobileMenu, setMobileMenu] = useState(false)
   const [showBenchmark, setShowBenchmark] = useState(false)
 
+  const [recommendedOnly, setRecommendedOnly] = useState(false)
   const currentProblem = problems.find((problem) => problem.id === problemId) ?? problems[0]!
   const chosenCards = cards.filter((card) => selectedCards.includes(card.id))
   const filteredCards = useMemo(() => cards.filter((card) => {
     const inCategory = category === '全部' || card.category === category
     const haystack = [card.title,card.subtitle,card.summary,card.category,
       ...card.facts.flatMap(fact => [fact.label,fact.value])].join(' ').toLowerCase()
-    return inCategory && haystack.includes(query.trim().toLowerCase())
-  }), [cards,category,query])
+    return (!recommendedOnly || currentProblem.cardIds.includes(card.id)) && inCategory && haystack.includes(query.trim().toLowerCase())
+  }), [cards,category,query,recommendedOnly,currentProblem.cardIds])
 
   useEffect(() => {
     if (!toast) return
@@ -254,6 +257,22 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
         <section className="brief-section" id="background">
           <div className="page-width">
             <SectionTitle eyebrow="01 / BACKGROUND" title="共享背景" intro={topic.question}/>
+            <div className="scene-options">
+              {problems.map(problem => <article key={problem.id}>
+                <small>场景 {problem.number} · {topic.name}</small>
+                <h3>{problem.title}</h3><p>{problem.short}</p>
+                <details><summary>了解现场与证据边界</summary>
+                  <strong>先去问谁</strong><p>{problem.users}</p>
+                  <strong>小组假设，尚待验证</strong><p>{problem.assumption}</p>
+                  <strong>访谈提纲</strong>{problem.questions.map(q => <p key={q}>{q}</p>)}
+                  <strong>可能用到的技术</strong>
+                  {cards.filter(c => problem.cardIds.includes(c.id)).map(c => <button className="text-button" key={c.id} onClick={()=>setActiveCard(c)}>{c.title} ↗</button>)}
+                </details>
+                <button className="button primary" onClick={()=>{setProblemId(problem.id);setCategory('全部');setQuery('');setRecommendedOnly(true);goTo('problems')}}>
+                  {problem.id===problemId?'当前方向 · 查看问题':'选择这个方向'} ↓
+                </button>
+              </article>)}
+            </div>
             <nav className="brief-contents" aria-label="共享背景目录">
               {background.map(([title],i) => <button key={title} onClick={() => goTo('chapter-'+i)}>{title}<ArrowDown size={13}/></button>)}
             </nav>
@@ -284,6 +303,9 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
         <section className="library-section" id="library">
           <div className="page-width">
             <SectionTitle eyebrow="03 / TECHNOLOGY" title="技术卡片" intro="读参数，也读参数之外。全组共享同一技术池，只选 2–3 张深读，由一两位成员研读原始资料，再用 60 秒向全组解释：它是什么、哪里不足、对创业有什么启发。" side={<div className="selected-counter"><strong>{selectedCards.length}</strong><span>/ 3 张已选</span></div>} />
+            <button className="button secondary" aria-pressed={recommendedOnly} onClick={()=>{setCategory('全部');setQuery('');setRecommendedOnly(!recommendedOnly)}}>
+              {recommendedOnly?'显示全部技术卡':'只看推荐技术'} · {currentProblem.title}
+            </button>
             <div className="library-tools">
               <div className="category-filter">{categories.map((item) => <button key={item} className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}{item !== '全部' && <span>{cards.filter((card) => card.category === item).length}</span>}</button>)}</div>
               <label className="search-box"><Search size={18} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索技术、设备或参数" aria-label="搜索技术卡" />{query && <button onClick={() => setQuery('')} aria-label="清空搜索"><X size={16} /></button>}</label>

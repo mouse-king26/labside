@@ -1,0 +1,15 @@
+services:
+  labside:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LABSIDE_PORT:-3000}:3000"
+    volumes:
+      - "${LABSIDE_DATA_DIR:-./data}:/app/data"
+    environment:
+      LABSIDE_SECURE_COOKIES: "1"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(async r=>process.exit(r.ok && (await r.text()).includes('<html') ? 0 : 1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
