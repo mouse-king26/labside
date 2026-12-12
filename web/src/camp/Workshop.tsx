@@ -1,7 +1,9 @@
 import { useLocation } from 'react-router-dom'
 import { useProgress, emptyCanvas, type CanvasData } from '../camp/progress'
 import Records from '../camp/Records'
+import Guide from '../camp/Guide'
 import theme from './camp.css?inline'
+import guideStyles from '../camp/guide.css?inline'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowDown, ArrowUpRight, BookOpen,
@@ -209,7 +211,7 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
 
   return (
     <div className="app-shell workshop" style={{ '--teal': topic.color } as React.CSSProperties}>
-      <style>{base + styles}</style>
+      <style>{base + styles + theme + guideStyles}</style>
       <title>{topic.name} · LabSide 创业营</title>
       <header className="site-header">
         <Link className="brand" to="/activity" aria-label="返回 LabSide 创业营">
@@ -248,6 +250,7 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
           </div>
         </section>
 
+        <Guide path={topic.path}/>
         <section className="brief-section" id="background">
           <div className="page-width">
             <SectionTitle eyebrow="01 / BACKGROUND" title="共享背景" intro={topic.question}/>

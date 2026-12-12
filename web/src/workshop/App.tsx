@@ -1,6 +1,8 @@
 import { useLocation } from 'react-router-dom'
 import { useProgress, emptyCanvas, type CanvasData } from '../camp/progress'
 import Records from '../camp/Records'
+import Guide from '../camp/Guide'
+import guideStyles from '../camp/guide.css?inline'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, ArrowDown, ArrowUpRight, BookOpen, BrainCircuit,
@@ -196,8 +198,8 @@ export default function Workshop({ username }: { username: string }) {
 
   return (
     <div className="app-shell">
-      <title>Labside · 脑机接口创业研讨</title>
-      <style>{base + styles}</style>
+      <title>LabSide · 脑机接口创业研讨</title>
+      <style>{base + styles + guideStyles}</style>
       <header className="site-header">
         <button className="brand" onClick={() => goTo('top')} aria-label="返回顶部">
           <span className="brand-mark"><BrainCircuit size={23} strokeWidth={1.6} /></span>
@@ -242,6 +244,7 @@ export default function Workshop({ username }: { username: string }) {
           </div>
         </section>
 
+        <Guide path={'/bci'}/>
         <section className="brief-section" id="background">
           <div className="page-width">
             <SectionTitle eyebrow="01 / BACKGROUND" title="共享背景" intro="先共享背景，再讨论技术。本场聚焦脑卒中后上肢康复；以下问题线索是讨论起点，不是已经完成的用户访谈，真实需求与支付意愿都要再次验证。" side={<div className="edition-stamp">场景设定<br /><strong>神经康复</strong><span>STROKE / UPPER LIMB</span></div>} />
