@@ -171,6 +171,8 @@ export default function Workshop({ username }: { username: string }) {
 
   const updateCanvas = (key: keyof CanvasData, value: string) => setCanvas({ ...canvas, [key]: value })
   const importProblem = () => {
+    if ((canvas.problem || canvas.user || canvas.risk || (chosenCards.length && canvas.solution))
+      && !window.confirm('这会替换画布中的问题、角色、风险和已选技术。继续吗？')) return
     const technologies = chosenCards.map((card) => `${card.title}（${card.subtitle}）`).join(' + ')
     setCanvas({
       ...canvas,
