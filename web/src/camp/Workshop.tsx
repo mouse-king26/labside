@@ -1,3 +1,7 @@
+import { useLocation } from 'react-router-dom'
+import { useProgress, emptyCanvas, type CanvasData } from '../camp/progress'
+import Records from '../camp/Records'
+import theme from './camp.css?inline'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowDown, ArrowUpRight, BookOpen,
@@ -26,68 +30,6 @@ function Benchmark({ material }: { material: Material }) {
     {sources.filter(source => benchmark.sourceIds.includes(source.id)).map(source =>
       <a key={source.id} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={14}/></a>)}
   </div>
-}
-
-type CanvasData = {
-  problem: string
-  user: string
-  solution: string
-  alternative: string
-  evidence: string
-  risk: string
-  test: string
-}
-
-const emptyCanvas: CanvasData = {
-  problem: '', user: '', solution: '', alternative: '', evidence: '', risk: '', test: '',
-}
-
-const canvasKeys = ['problem', 'user', 'solution', 'alternative', 'evidence', 'risk', 'test'] as const
-
-type Progress = {
-  selectedCards: string[]
-  problemId: string
-  checkedPrompts: string[]
-  leaders: Record<string, string>
-  canvas: CanvasData
-}
-
-function isStringArray(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((item) => typeof item === 'string') && value.length <= 3
-}
-
-function parseProgress(value: unknown): Progress | null {
-  if (typeof value !== 'object' || value === null) return null
-  const record = value as Record<string, unknown>
-  if (!isStringArray(record.selectedCards)) return null
-  if (typeof record.problemId !== 'string') return null
-  if (!Array.isArray(record.checkedPrompts) || !record.checkedPrompts.every((item) => typeof item === 'string')) return null
-  const leaders: Record<string, string> = {}
-  if (typeof record.leaders === 'object' && record.leaders !== null) {
-    for (const [k, v] of Object.entries(record.leaders as Record<string, unknown>)) {
-      if (typeof v !== 'string') return null
-      leaders[k] = v
-    }
-  }
-  const canvasValue = record.canvas
-  if (typeof canvasValue !== 'object' || canvasValue === null) return null
-  const canvasRecord = canvasValue as Record<string, unknown>
-  const canvas = {} as CanvasData
-  for (const field of canvasKeys) {
-    const raw = canvasRecord[field]
-    if (typeof raw !== 'string') return null
-    canvas[field] = raw
-  }
-  return { selectedCards: record.selectedCards, problemId: record.problemId, checkedPrompts: record.checkedPrompts, leaders, canvas }
-}
-
-function restore(key: string) {
-  try {
-    const value = localStorage.getItem(key)
-    if (value) return parseProgress(JSON.parse(value))
-  } catch {
-    return null
-  }
 }
 
 function SectionTitle({ eyebrow, title, intro, side }: { eyebrow: string; title: string; intro?: string; side?: React.ReactNode }) {
@@ -191,19 +133,18 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
   const categories = ['全部', ...new Set(cards.map(card => card.category))]
   const problems = material.problems.map((problem,i) => ({...problem,id:'P'+(i+1),number:'0'+(i+1)}))
   const promptGroups = material.promptGroups.map(group => ({...group,id:group.label}))
-  const key = 'labside:v2:' + JSON.stringify(username) + ':' + topic.path
-  const [initial] = useState(() => restore(key))
-  const [saveError, setSaveError] = useState(initial === null)
+  const location = useLocation()
+  const progress = useProgress(username, topic.path)
+  const { selectedCards, setSelectedCards, problemId, setProblemId, checkedPrompts, setCheckedPrompts,
+    canvas, setCanvas, leaders, setLeaders } = progress
+  useEffect(() => {
+    if (location.state?.showRecords) document.getElementById('canvas')?.scrollIntoView({behavior:'instant'})
+    else window.scrollTo({top:0,behavior:'instant'})
+  }, [location])
   const [category, setCategory] = useState('全部')
   const [query, setQuery] = useState('')
   const [activeCard, setActiveCard] = useState<TechCard | null>(null)
-  const [selectedCards, setSelectedCards] = useState<string[]>(() =>
-    initial?.selectedCards.filter(id => cards.some(card => card.id === id)) ?? [])
-  const [problemId, setProblemId] = useState(initial?.problemId ?? 'P1')
   const [openPrompt, setOpenPrompt] = useState(promptGroups[0]?.id ?? '')
-  const [checkedPrompts, setCheckedPrompts] = useState<string[]>(initial?.checkedPrompts ?? [])
-  const [leaders, setLeaders] = useState<Record<string,string>>(initial?.leaders ?? {})
-  const [canvas, setCanvas] = useState<CanvasData>(initial?.canvas ?? emptyCanvas)
   const [clearConfirm, setClearConfirm] = useState(false)
   const [toast, setToast] = useState('')
   const [mobileMenu, setMobileMenu] = useState(false)
@@ -218,16 +159,6 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
     return inCategory && haystack.includes(query.trim().toLowerCase())
   }), [cards,category,query])
 
-  useEffect(() => { window.scrollTo(0, 0) }, [])
-  useEffect(() => {
-    if (initial === null) return
-    try {
-      localStorage.setItem(key, JSON.stringify({ selectedCards, problemId, checkedPrompts, leaders, canvas }))
-      queueMicrotask(() => setSaveError(false))
-    } catch {
-      queueMicrotask(() => setSaveError(true))
-    }
-  }, [initial,key,selectedCards,problemId,checkedPrompts,leaders,canvas])
   useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(''), 2400)
@@ -280,7 +211,6 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
     <div className="app-shell workshop" style={{ '--teal': topic.color } as React.CSSProperties}>
       <style>{base + styles}</style>
       <title>{topic.name} · LabSide 创业营</title>
-      {saveError && <p role="alert" className="save-error">本机存储不可用或记录损坏，本次进度未保存。请在关闭前打印画布。</p>}
       <header className="site-header">
         <Link className="brand" to="/activity" aria-label="返回 LabSide 创业营">
           <span className="brand-mark"><topic.icon size={23} /></span>
@@ -295,7 +225,8 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
         <button className="mobile-menu icon-button" onClick={() => setMobileMenu(!mobileMenu)} aria-label="打开导航">{mobileMenu ? <X size={21} /> : <Menu size={21} />}</button>
       </header>
 
-      <main>
+      {progress.saveError && <p role="alert">本机草稿无法自动保存，请在方案区存入个人账号。</p>}
+      <main inert={progress.busy}>
         <section className="hero page-width" id="top">
           <div className="hero-grid">
             <div className="hero-copy">
@@ -435,7 +366,8 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
         </section>
 
         <section className="canvas-section page-width" id="canvas">
-          <SectionTitle eyebrow="06 / VENTURE" title={topic.name+" · 创业方案"} intro="填写证据与未知项，确定未来七天可以完成的验证。" side={!saveError && <span className="save-status visible"><Check size={14}/>已保存在本机</span>} />
+          <SectionTitle eyebrow="06 / VENTURE" title={topic.name+" · 创业方案"} intro="填写证据与未知项，确定未来七天可以完成的验证。"  />
+          <Records progress={progress}/>
           <div className="canvas-toolbar">
             <div><span>当前问题线索</span><strong>{currentProblem.number} · {currentProblem.title}</strong></div>
             <button className="button secondary" onClick={importProblem}><ArrowDown size={16} />带入问题与已选技术</button>
@@ -454,7 +386,7 @@ export default function Workshop({ topic, material, username }: { topic: Topic; 
             <span>一句话路演</span>
             <p>我们为<strong>［具体用户］</strong>，在<strong>［具体场景］</strong>中，用<strong>［技术组合］</strong>解决<strong>［具体问题］</strong>；相比<strong>［现有替代］</strong>，我们带来的可测量增量是<strong>［结果指标］</strong>。当前最危险假设是<strong>［假设］</strong>，我们将用<strong>［7 天行动］</strong>验证。</p>
           </div>
-          <div className="canvas-bottom"><p><ShieldAlert size={16} />进度仅保存在本机浏览器，打印时可另存为 PDF。</p>{clearConfirm ? <div className="clear-confirm"><span>确定清空全部填写内容？</span><button onClick={clearCanvas}>确定清空</button><button onClick={() => setClearConfirm(false)}>取消</button></div> : <button className="clear-button" onClick={() => setClearConfirm(true)}><RotateCcw size={15} />清空画布</button>}</div>
+          <div className="canvas-bottom"><p><ShieldAlert size={16} />清空只影响当前画布，已存入账号的版本可随时恢复。</p>{clearConfirm ? <div className="clear-confirm"><span>确定清空全部填写内容？</span><button onClick={clearCanvas}>确定清空</button><button onClick={() => setClearConfirm(false)}>取消</button></div> : <button className="clear-button" onClick={() => setClearConfirm(true)}><RotateCcw size={15} />清空画布</button>}</div>
         </section>
 
         <section className="sources-section" id="sources">

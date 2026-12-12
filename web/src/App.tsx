@@ -57,7 +57,7 @@ export default function App() {
               path={'/activity' + topic.path}
               element={
                 <Suspense fallback={<Splash />}>
-                  <Workshop username={me.username} topic={topic} material={material} />
+                  <Workshop key={me.username + topic.path} username={me.username} topic={topic} material={material} />
                 </Suspense>
               }
             />

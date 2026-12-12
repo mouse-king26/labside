@@ -1,3 +1,6 @@
+import { useLocation } from 'react-router-dom'
+import { useProgress, emptyCanvas, type CanvasData } from '../camp/progress'
+import Records from '../camp/Records'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, ArrowDown, ArrowUpRight, BookOpen, BrainCircuit,
@@ -18,29 +21,6 @@ const categoryIcons = {
   '植入边界': Microchip,
   '反馈执行': Zap,
   '无线与边缘': Wifi,
-}
-
-type CanvasData = {
-  problem: string
-  user: string
-  solution: string
-  alternative: string
-  evidence: string
-  risk: string
-  test: string
-}
-
-const emptyCanvas: CanvasData = {
-  problem: '', user: '', solution: '', alternative: '', evidence: '', risk: '', test: '',
-}
-
-function readStorage<T>(key: string, fallback: T): T {
-  try {
-    const value = localStorage.getItem(key)
-    return value ? JSON.parse(value) : fallback
-  } catch {
-    return fallback
-  }
 }
 
 function SectionTitle({ eyebrow, title, intro, side }: { eyebrow: string; title: string; intro?: string; side?: React.ReactNode }) {
@@ -143,17 +123,18 @@ function TechModal({ card, onClose, selected, onToggle }: { card: TechCard; onCl
 }
 
 export default function Workshop({ username }: { username: string }) {
-  const prefix = JSON.stringify(username) + ":"
-  useEffect(() => { window.scrollTo(0, 0) }, [])
+  const location = useLocation()
+  const progress = useProgress(username, '/bci')
+  const { selectedCards, setSelectedCards, problemId, setProblemId, checkedPrompts, setCheckedPrompts,
+    canvas, setCanvas, leaders, setLeaders } = progress
+  useEffect(() => {
+    if (location.state?.showRecords) document.getElementById('canvas')?.scrollIntoView({behavior:'instant'})
+    else window.scrollTo({top:0,behavior:'instant'})
+  }, [location])
   const [category, setCategory] = useState<Category>('全部')
   const [query, setQuery] = useState('')
   const [activeCard, setActiveCard] = useState<TechCard | null>(null)
-  const [selectedCards, setSelectedCards] = useState<string[]>(() => readStorage(prefix + 'bci-selected-cards', ['eeg-tcnet', 'fes']))
-  const [problemId, setProblemId] = useState<string>(() => readStorage(prefix + 'bci-problem-id', 'P1'))
   const [openPrompt, setOpenPrompt] = useState('hardware')
-  const [checkedPrompts, setCheckedPrompts] = useState<string[]>([])
-  const [canvas, setCanvas] = useState<CanvasData>(() => readStorage(prefix + 'bci-venture-canvas', emptyCanvas))
-  const [saved, setSaved] = useState(false)
   const [clearConfirm, setClearConfirm] = useState(false)
   const [toast, setToast] = useState('')
   const [mobileMenu, setMobileMenu] = useState(false)
@@ -167,14 +148,6 @@ export default function Workshop({ username }: { username: string }) {
     return inCategory && haystack.includes(query.toLowerCase())
   }), [category, query])
 
-  useEffect(() => { localStorage.setItem(prefix + 'bci-selected-cards', JSON.stringify(selectedCards)) }, [selectedCards])
-  useEffect(() => { localStorage.setItem(prefix + 'bci-problem-id', JSON.stringify(problemId)) }, [problemId])
-  useEffect(() => {
-    localStorage.setItem(prefix + 'bci-venture-canvas', JSON.stringify(canvas))
-    setSaved(true)
-    const timer = window.setTimeout(() => setSaved(false), 900)
-    return () => window.clearTimeout(timer)
-  }, [canvas])
   useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(''), 2400)
@@ -239,7 +212,8 @@ export default function Workshop({ username }: { username: string }) {
         <button className="mobile-menu icon-button" onClick={() => setMobileMenu(!mobileMenu)} aria-label="打开导航">{mobileMenu ? <X size={21} /> : <Menu size={21} />}</button>
       </header>
 
-      <main>
+      {progress.saveError && <p role="alert">本机草稿无法自动保存，请在方案区存入个人账号。</p>}
+      <main inert={progress.busy}>
         <section className="hero page-width" id="top">
           <div className="hero-grid">
             <div className="hero-copy">
@@ -447,7 +421,7 @@ export default function Workshop({ username }: { username: string }) {
                 const card = chosenCards[slot]
                 return <div className={card ? 'reading-slot filled' : 'reading-slot'} key={slot}>
                   <span className="slot-number">0{slot + 1}</span>
-                  {card ? <><div><small>{card.category} · {card.index}</small><strong>{card.title}</strong><p>领读人：________</p></div><button onClick={() => setActiveCard(card)}>查看<ArrowUpRight size={14} /></button><button className="slot-remove" onClick={() => toggleCard(card.id)} aria-label={`移除 ${card.title}`}><X size={15} /></button></> : <div><strong>{slot === 2 ? '可选第 3 张' : '选择一张技术卡'}</strong><p>从技术库加入</p></div>}
+                  {card ? <><div><small>{card.category} · {card.index}</small><strong>{card.title}</strong><input aria-label={card.title+'领读人'} placeholder="填写领读人" value={leaders[card.id] ?? ''} onChange={event => setLeaders({...leaders,[card.id]:event.target.value})}/></div><button onClick={() => setActiveCard(card)}>查看<ArrowUpRight size={14} /></button><button className="slot-remove" onClick={() => toggleCard(card.id)} aria-label={`移除 ${card.title}`}><X size={15} /></button></> : <div><strong>{slot === 2 ? '可选第 3 张' : '选择一张技术卡'}</strong><p>从技术库加入</p></div>}
                 </div>
               })}
               <button className="button secondary full" onClick={() => goTo('library')}><Plus size={16} />调整研读清单</button>
@@ -496,7 +470,8 @@ export default function Workshop({ username }: { username: string }) {
         </section>
 
         <section className="canvas-section page-width" id="canvas">
-          <SectionTitle eyebrow="06 / VENTURE" title="创业方案" intro="最后，把技术组合成一个可证伪的方案。一张画布只回答一个具体问题；允许保留未知，不允许用“提高疗效”“赋能康复”等口号代替机制、用户与验证。" side={<div className={saved ? 'save-status visible' : 'save-status'}><Check size={14} />已保存在本机</div>} />
+          <SectionTitle eyebrow="06 / VENTURE" title="创业方案" intro="最后，把技术组合成一个可证伪的方案。一张画布只回答一个具体问题；允许保留未知，不允许用“提高疗效”“赋能康复”等口号代替机制、用户与验证。"  />
+          <Records progress={progress}/>
           <div className="canvas-toolbar">
             <div><span>当前问题线索</span><strong>{currentProblem.number} · {currentProblem.title}</strong></div>
             <button className="button secondary" onClick={importProblem}><ArrowDown size={16} />带入问题与已选技术</button>

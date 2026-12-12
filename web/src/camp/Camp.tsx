@@ -1,6 +1,7 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Layers3 } from 'lucide-react';
+import { api, type WorkshopRecord } from '../api';
 import { topics } from './topics';
 import camp from './camp.css?inline';
 import base from './index.css?inline';
@@ -17,6 +18,13 @@ const steps = [
 export default function Camp() {
   const registration = useRef<HTMLDialogElement>(null);
   const navigate = useNavigate();
+
+  const [records, setRecords] = useState<WorkshopRecord[]>([]);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    window.scrollTo(0,0);
+    api.records().then(setRecords).catch(() => setError(true));
+  }, []);
 
   return <div className="camp page-width">
     <style>{campStyles}</style>
@@ -39,8 +47,21 @@ export default function Camp() {
             <small>{topic.english}</small>
             <h2>{topic.name}<ArrowUpRight/></h2>
             <p>{topic.question}</p>
+            <span className="record-link">{records.some(item => item.topic === topic.path) ? '继续研讨 · 查看存档' : '从零开始阅读'} →</span>
           </div>
         </button>)}
+      </section>
+      <section className="my-activity">
+        <h2>我的研讨记录</h2>
+        <p>{error ? '读取失败，请刷新重试。' : '在主题页的创业方案区点击“存入个人账号”。存档仅本人可见，进入对应主题可以恢复历史版本。'}</p>
+        {topics.map(topic => {
+          const versions = records.filter(item => item.topic === topic.path);
+          const last = versions[0];
+          return last && <Link key={topic.path} to={'/activity'+topic.path} state={{showRecords:true}}>
+            <strong>{topic.name} · {versions.length} 份</strong>
+            <span>{new Date(last.createdAt).toLocaleString('zh-CN')}　查看 →</span>
+          </Link>
+        })}
       </section>
       <section id="process">
         <h2>研讨流程</h2>
