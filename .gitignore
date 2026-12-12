@@ -1,6 +1,9 @@
 node_modules/
 dist/
 data/
+!web/src/camp/data/
+web/src/camp/data/*
+!web/src/camp/data/*.ts
 *.db
 *.db-wal
 *.db-shm
