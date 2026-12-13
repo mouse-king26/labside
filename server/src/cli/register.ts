@@ -61,7 +61,8 @@ export async function registerCommand(db: Db, filePath: string): Promise<void> {
     ...created.map((account) => [account.name, account.username, account.password]),
   ]);
   const csvPath = path.join(path.dirname(path.resolve(filePath)), `credentials-${timestamp(new Date())}.csv`);
-  fs.writeFileSync(csvPath, csv, { encoding: 'utf8', flag: 'wx' });
+  // 带 BOM 的 UTF-8，避免 Excel 按 ANSI 解码导致中文乱码
+  fs.writeFileSync(csvPath, '\uFEFF' + csv, { encoding: 'utf8', flag: 'wx' });
 
   console.log(`已创建 ${created.length} 个账户：`);
   for (const account of created) {
