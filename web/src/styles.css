@@ -977,21 +977,6 @@ input {
   color: var(--muted);
 }
 
-.profile-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.profile-row__name {
-  font-size: 17px;
-  font-weight: 650;
-}
-
-.profile-row .handle {
-  margin-top: 2px;
-}
-
 .settings-form {
   display: flex;
   flex-direction: column;

@@ -63,7 +63,7 @@ test('login, profile update and XP summary', async (t) => {
     method: 'PATCH',
     url: '/api/me',
     headers: { cookie },
-    payload: { name: '小爱', role: 'writer' },
+    payload: { role: 'writer' },
   });
   assert.equal(patch.statusCode, 200);
 
@@ -91,7 +91,7 @@ test('login, profile update and XP summary', async (t) => {
   ]);
 
   const meAfter = await app.inject({ method: 'GET', url: '/api/me', headers: { cookie } });
-  assert.equal(meAfter.json().name, '小爱');
+  assert.equal(meAfter.json().name, '爱丽丝');
   assert.equal(meAfter.json().role, 'writer');
   assert.equal(meAfter.json().level.label, '组建团队');
 });

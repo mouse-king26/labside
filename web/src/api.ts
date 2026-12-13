@@ -95,7 +95,6 @@ export const api = {
   },
 
   updateMe(payload: {
-    name?: string;
     role?: string | null;
     currentPassword?: string;
     newPassword?: string;

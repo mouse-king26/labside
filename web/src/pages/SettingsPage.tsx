@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, ApiError, type Me } from '../api';
-import { ROLES, roleInfo } from '../roles';
+import { ROLES } from '../roles';
 
 interface SettingsPageProps {
   me: Me;
@@ -19,16 +19,12 @@ function messageOf(error: unknown): string {
 }
 
 export default function SettingsPage({ me, onUpdate, onLogout }: SettingsPageProps) {
-  const [name, setName] = useState(me.name);
-  const [savingName, setSavingName] = useState(false);
   const [savingRole, setSavingRole] = useState<string | null>(null);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [savingPassword, setSavingPassword] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
-
-  const role = roleInfo(me.role);
 
   useEffect(() => {
     document.title = '设置 · LabSide';
@@ -44,27 +40,6 @@ export default function SettingsPage({ me, onUpdate, onLogout }: SettingsPagePro
     const fresh = await api.me();
     onUpdate(fresh);
     setNotice({ kind: 'ok', text: summary });
-  }
-
-  async function handleNameSubmit(event: FormEvent) {
-    event.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed) {
-      setNotice({ kind: 'error', text: '姓名不能为空' });
-      return;
-    }
-    if (trimmed === me.name) return;
-
-    setSavingName(true);
-    try {
-      await api.updateMe({ name: trimmed });
-      setName(trimmed);
-      await refresh('姓名已更新');
-    } catch (error) {
-      setNotice({ kind: 'error', text: messageOf(error) });
-    } finally {
-      setSavingName(false);
-    }
   }
 
   async function handleRoleSelect(key: string) {
@@ -118,51 +93,8 @@ export default function SettingsPage({ me, onUpdate, onLogout }: SettingsPagePro
       <header className="page-head">
         <p className="eyebrow">Settings</p>
         <h1>设置</h1>
-        <p className="page-sub">姓名、角色和密码都可以自己调整。</p>
+        <p className="page-sub">角色和密码都可以自己调整。</p>
       </header>
-
-      <section className="panel">
-        <div className="panel__head">
-          <h2>个人资料</h2>
-          <p>用户名是登录凭据，创建后不可修改。</p>
-        </div>
-
-        <div className="profile-row">
-          <div className={`avatar avatar--md${role ? '' : ' avatar--empty'}`}>
-            {role ? (
-              <img src={role.avatar} alt={`${role.label}头像`} />
-            ) : (
-              <span aria-hidden="true">{me.name.slice(0, 1)}</span>
-            )}
-          </div>
-          <div>
-            <p className="profile-row__name">{me.name}</p>
-          </div>
-        </div>
-
-        <form className="settings-form" onSubmit={handleNameSubmit}>
-          <div className="field-row">
-            <label className="field">
-              <span>姓名</span>
-              <input
-                type="text"
-                value={name}
-                maxLength={64}
-                onChange={(event) => setName(event.target.value)}
-              />
-            </label>
-          </div>
-          <div className="form-actions">
-            <button
-              type="submit"
-              className="btn btn--primary"
-              disabled={savingName || !name.trim() || name.trim() === me.name}
-            >
-              {savingName ? '保存中…' : '保存姓名'}
-            </button>
-          </div>
-        </form>
-      </section>
 
       <section className="panel">
         <div className="panel__head">

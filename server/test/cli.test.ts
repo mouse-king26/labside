@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { verifyPassword } from '../src/auth.js';
 import { openDb, type Db } from '../src/db.js';
-import { registerCommand } from '../src/cli/register.js';
+import { INITIAL_PASSWORD, registerCommand } from '../src/cli/register.js';
 import { grantCommand } from '../src/cli/grant.js';
 import { xpFor } from '../src/grants.js';
 import { InputError } from '../src/cli/errors.js';
@@ -24,37 +24,41 @@ function setup(): { db: Db; dir: string } {
   return { db: openDb(':memory:'), dir: tmpDir() };
 }
 
-async function registerDemoUsers(db: Db, dir: string): Promise<string[]> {
+async function registerDemoUsers(db: Db, dir: string): Promise<void> {
   await registerCommand(db, writeFile(dir, 'accounts.txt', '张三\n李四\n王五\n'));
-  const csv = fs.readdirSync(dir).find((name) => name.startsWith('credentials-'));
-  assert.ok(csv, 'register 应生成凭据 CSV');
-  const rows = fs.readFileSync(path.join(dir, csv!), 'utf8').trim().split('\n').slice(1);
-  return rows.map((row) => row.split(','));
 }
 
-test('register：创建账户、用户名默认同姓名、随机密码写入 CSV', async (t) => {
+test('register：创建账户、用户名默认同姓名、初始密码统一', async (t) => {
   const { db, dir } = setup();
   t.after(() => {
     db.close();
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  const rows = await registerDemoUsers(db, dir);
-  assert.equal(rows.length, 3);
-  assert.deepEqual(rows.map((row) => [row[0], row[1]]), [
-    ['张三', '张三'],
-    ['李四', '李四'],
-    ['王五', '王五'],
-  ]);
-
-  const passwords = rows.map((row) => row[2]);
-  assert.equal(new Set(passwords).size, 3, '初始密码应各不相同');
-  for (const row of rows) {
-    const user = db.prepare('SELECT * FROM users WHERE username = ?').get(row[1]) as { name: string; password_hash: string; role: string | null };
-    assert.equal(user.name, row[0]);
+  await registerDemoUsers(db, dir);
+  const users = db.prepare('SELECT * FROM users ORDER BY rowid').all() as {
+    username: string;
+    name: string;
+    password_hash: string;
+    role: string | null;
+  }[];
+  assert.deepEqual(
+    users.map((user) => [user.name, user.username]),
+    [
+      ['张三', '张三'],
+      ['李四', '李四'],
+      ['王五', '王五'],
+    ],
+  );
+  for (const user of users) {
     assert.equal(user.role, null);
-    assert.ok(await verifyPassword(user.password_hash, row[2]), '存储的应为可验证的 argon2 哈希');
+    assert.ok(await verifyPassword(user.password_hash, INITIAL_PASSWORD), '初始密码应为 INITIAL_PASSWORD');
   }
+  assert.equal(
+    fs.readdirSync(dir).filter((name) => name.startsWith('credentials-')).length,
+    0,
+    '不再生成凭据 CSV',
+  );
 });
 
 test('register：与现有用户重名时自动加数字后缀', async (t) => {

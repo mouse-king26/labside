@@ -141,13 +141,6 @@ export function buildApp(options: AppOptions): FastifyInstance {
     const sets: string[] = [];
     const values: unknown[] = [];
 
-    if (body.name !== undefined) {
-      const name = cleanText(body.name, 64);
-      if (!name) return fail(reply, 400, '姓名不能为空，且不超过 64 个字符');
-      sets.push('name = ?');
-      values.push(name);
-    }
-
     if (body.role !== undefined) {
       if (body.role === null || body.role === '') {
         sets.push('role = NULL');
