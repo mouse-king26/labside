@@ -137,7 +137,6 @@ export default function SettingsPage({ me, onUpdate, onLogout }: SettingsPagePro
           </div>
           <div>
             <p className="profile-row__name">{me.name}</p>
-            <p className="handle">@{me.username}</p>
           </div>
         </div>
 
@@ -151,10 +150,6 @@ export default function SettingsPage({ me, onUpdate, onLogout }: SettingsPagePro
                 maxLength={64}
                 onChange={(event) => setName(event.target.value)}
               />
-            </label>
-            <label className="field">
-              <span>用户名</span>
-              <input type="text" value={me.username} disabled />
             </label>
           </div>
           <div className="form-actions">

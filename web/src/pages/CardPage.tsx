@@ -36,17 +36,7 @@ export default function CardPage({ me }: CardPageProps) {
 
           <div className="id-card__info">
             <h1 className="id-card__name">{me.name}</h1>
-            <p className="handle">
-              @{me.username}
-              {role ? (
-                <>
-                  <span className="dot" aria-hidden="true">
-                    ·
-                  </span>
-                  {role.label}
-                </>
-              ) : null}
-            </p>
+            {role ? <p className="handle">{role.label}</p> : null}
 
             <Link to="/xp" className="xp-line" aria-label={`共 ${me.xp} XP，查看经验细则`}>
               <span className="xp-line__value">{me.xp}</span>
