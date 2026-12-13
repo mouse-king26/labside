@@ -73,7 +73,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           <input
             type="text"
             name="username"
-            placeholder="请输入姓名或用户名"
+            placeholder="请输入用户名"
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}

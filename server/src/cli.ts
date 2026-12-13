@@ -8,7 +8,7 @@ import { registerCommand } from './cli/register.js';
 const USAGE = `LabSide 管理命令
 
 用法：
-  labside register <accounts.txt>        批量创建账户（每行「姓名,用户名」）
+  labside register <accounts.txt>        批量创建账户（每行一个姓名；用户名默认同姓名，重名自动加数字后缀）
   labside grant <activity.txt> [--yes]   按活动批量发放 XP
   labside --help                         显示本帮助
 

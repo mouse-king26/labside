@@ -11,3 +11,4 @@ credentials-*.csv
 .env
 
 members.json
+accounts/

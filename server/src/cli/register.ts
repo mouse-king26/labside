@@ -3,35 +3,40 @@ import path from 'node:path';
 import { findUser, hashPassword } from '../auth.js';
 import type { Db } from '../db.js';
 import { parseAccountsFile } from './accounts-file.js';
-import { InputError } from './errors.js';
 import { toCsv } from './csv.js';
 import { randomPassword } from './password.js';
 
 function timestamp(date: Date): string {
   const pad = (value: number) => String(value).padStart(2, '0');
+  const padMs = (value: number) => String(value).padStart(3, '0');
   return (
     `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}` +
-    `-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`
+    `-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}${padMs(date.getMilliseconds())}`
   );
 }
 
 export async function registerCommand(db: Db, filePath: string): Promise<void> {
-  const text = fs.readFileSync(filePath, 'utf8');
+  const text = fs.readFileSync(filePath, 'utf-8');
   const accounts = parseAccountsFile(text);
 
-  const conflicts: string[] = [];
-  for (const account of accounts) {
-    if (findUser(db, account.username)) conflicts.push(account.username);
-  }
-  if (conflicts.length > 0) {
-    throw new InputError(`以下用户名已存在，未创建任何账户：${conflicts.join(', ')}`);
-  }
+  // 用户名默认与姓名相同；批内或库内重名时自动加数字后缀（张三、张三2……）。
+  const used = new Set<string>();
+  const usernameFor = (name: string): string => {
+    for (let suffix = 1; ; suffix++) {
+      const candidate = suffix === 1 ? name : name + suffix;
+      const key = candidate.toLowerCase();
+      if (!used.has(key) && !findUser(db, candidate)) {
+        used.add(key);
+        return candidate;
+      }
+    }
+  };
 
   const created: { name: string; username: string; password: string }[] = [];
   for (const account of accounts) {
     created.push({
       name: account.name,
-      username: account.username,
+      username: usernameFor(account.name),
       password: randomPassword(),
     });
   }
@@ -56,7 +61,8 @@ export async function registerCommand(db: Db, filePath: string): Promise<void> {
     ...created.map((account) => [account.name, account.username, account.password]),
   ]);
   const csvPath = path.join(path.dirname(path.resolve(filePath)), `credentials-${timestamp(new Date())}.csv`);
-  fs.writeFileSync(csvPath, csv, { encoding: 'utf8', flag: 'wx' });
+  // 带 BOM 的 UTF-8，避免 Excel 按 ANSI 解码导致中文乱码
+  fs.writeFileSync(csvPath, '\uFEFF' + csv, { encoding: 'utf8', flag: 'wx' });
 
   console.log(`已创建 ${created.length} 个账户：`);
   for (const account of created) {
