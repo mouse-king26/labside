@@ -9,10 +9,10 @@ import base from './index.css?inline';
 export const campStyles = base + camp;
 
 const steps = [
-  ['选定问题','6–8 人组队，读完共享背景，选定一位用户和一个具体困难。'],
-  ['研读技术','挑选 2–3 张技术卡，每张用 60 秒讲清关键参数和适用条件。'],
-  ['交叉质询','从工程、现场和商业角度追问，把缺少的证据逐条记下来。'],
-  ['完成路演','填好创业画布，提出一个能在 7 天内验证或推翻的假设。'],
+  ['0–6 分钟 · 分工选题','选择感兴趣的场景。用一句话讲清谁遇到了什么困难。'],
+  ['6–15 分钟 · 读卡质询','两人并行查证，各讲 60 秒。选一组工程问题，找出方案最可能失败的地方。'],
+  ['15–21 分钟 · 写画布','带入问题与技术。七格各写一句，写清七天内谁来试、和什么比、什么结果会让你放弃。'],
+  ['21–30 分钟 · 互讲存档','轮流分享方案，每轮 3 分钟。最后 3 分钟各自修改并存入个人账号。'],
 ];
 
 export default function Camp() {
@@ -39,10 +39,11 @@ export default function Camp() {
     <main>
       <section className="camp-lead">
         <h1>LabSide <span>创业营</span></h1>
-        <p>第一次读论文？从一个生活问题开始，看懂一张表，再和队友设计一个能在 7 天内完成的小实验。</p>
+        <p>本期聚焦脑机接口与具身智能。用 30 分钟读懂两张技术卡，从一次小实验里找到值得验证的创业问题。</p>
+        <a className="sprint-download" href="/workshop-30min.pdf" target="_blank" rel="noreferrer">查看练习与空白画布 · PDF ↗</a>
       </section>
       <section id="topics" className="topic-list" aria-label="科技主题">
-        {topics.map(topic => <button key={topic.path} onClick={() => navigate('/activity' + topic.path)} style={{'--accent':topic.color} as React.CSSProperties}>
+        {topics.filter(t => ['/bci','/embodied-ai'].includes(t.path)).map(topic => <button key={topic.path} onClick={() => navigate('/activity' + topic.path)} style={{'--accent':topic.color} as React.CSSProperties}>
           <div className="cover"/>
           <div className="caption">
             <small>{topic.english}</small>
@@ -52,6 +53,11 @@ export default function Camp() {
           </div>
         </button>)}
       </section>
+      <details className="after-class">
+        <summary>课后拓展 · 世界模型与新型储能</summary>
+        {topics.filter(t => ['/world-model','/energy-storage'].includes(t.path)).map(t =>
+          <Link key={t.path} to={'/activity'+t.path}><strong>{t.name} ↗</strong>{t.question}</Link>)}
+      </details>
       <section className="my-activity">
         <h2>我的研讨记录</h2>
         <p>{error ? '读取失败，请刷新重试。' : '在主题页的创业方案区点击“存入个人账号”。存档仅本人可见，进入对应主题可以恢复历史版本。'}</p>

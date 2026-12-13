@@ -12,14 +12,14 @@ const Brain = lazy(() => import('./workshop/App'));
 const Camp = lazy(() => import('./camp/Camp'));
 const Workshop = lazy(() => import('./camp/Workshop'));
 import { topics } from './camp/topics';
-import { world as worldMaterial } from './camp/data/world';
-import { robot as robotMaterial } from './camp/data/robot';
-import { energy as energyMaterial } from './camp/data/energy';
+import { worldScenes, world as worldMaterial } from './camp/data/world';
+import { robotScenes, robot as robotMaterial } from './camp/data/robot';
+import { energyScenes, energy as energyMaterial } from './camp/data/energy';
 
 const workshopRoutes = [
-  { topic: topics[1]!, material: worldMaterial },
-  { topic: topics[2]!, material: robotMaterial },
-  { topic: topics[3]!, material: energyMaterial },
+  { topic: topics[1]!, material: worldMaterial, scenes: worldScenes },
+  { topic: topics[2]!, material: robotMaterial, scenes: robotScenes },
+  { topic: topics[3]!, material: energyMaterial, scenes: energyScenes },
 ];
 
 function Splash() {
@@ -71,13 +71,13 @@ export default function App() {
           <Route path="/login" element={<ReturnToActivity />} />
           <Route path="/activity" element={<Suspense fallback={<Splash />}><Camp /></Suspense>} />
           <Route path="/activity/bci" element={<Suspense fallback={<Splash />}><Brain key={me.username} username={me.username} /></Suspense>} />
-          {workshopRoutes.map(({ topic, material }) => (
+          {workshopRoutes.map(({ topic, material, scenes }) => (
             <Route
               key={topic.path}
               path={'/activity' + topic.path}
               element={
                 <Suspense fallback={<Splash />}>
-                  <Workshop key={me.username + topic.path} username={me.username} topic={topic} material={material} />
+                  <Workshop key={me.username + topic.path} username={me.username} topic={topic} material={material} scenes={scenes} />
                 </Suspense>
               }
             />

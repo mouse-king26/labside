@@ -12,6 +12,7 @@ export type Material = {
     id: string
     category: string
     title: string
+    plain: { what: string; advantage: string; drawback: string; solves: string; factsNote: string }
     subtitle: string
     summary: string
     facts: { label: string; value: string }[]
@@ -37,4 +38,16 @@ export type Material = {
     rows: string[][]
     sourceIds: string[]
   }
+}
+
+export type Scene = {
+  title: string
+  summary: string
+  tags: string[]
+  reality: string
+  gap: string
+  alternative: string
+  boundary: string
+  sourceIds: string[]
+  problems: Material['problems']
 }

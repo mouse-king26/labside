@@ -1,134 +1,134 @@
-import type { Material } from './types'
+import type { Material, Scene } from './types'
 
 export const robot: Material = {
-  background: [
+  "background": [
     [
-      "机器人接到一张订单",
-      "设想一家电商小仓库。操作员从混装箱取出指定商品，放入对应订单筐，再扫码核验。具身智能要把观察、决策和动作连起来，每次移动都可能改变下一帧看到的场景。",
-      "两盒茶叶颜色相同、规格不同。夹起一盒算抓取成功，只有规格、数量和筐位都正确才算订单行完成。"
+      "先从一张订单看懂机器人",
+      "想象一张小票写着“薄荷糖，小盒，送到蓝筐”。摄像头看到的是一堆颜色相近的盒子。机器人要把文字和画面对应起来，决定先拿哪盒、从哪里下手、放到哪儿。动作还会改变眼前的场景，所以每做一步都要重新看。这就是“具身”的意思。机器人有能动的身体，得根据动作造成的变化决定下一步。比如拿起大盒后，原本挡在下面的小盒才露出来。",
+      "一个人发指令，另一个人只能按照字面意思摆纸片。遇到“左边那盒”时，先问清是谁的左边。"
     ],
     [
-      "先画出人工流程",
-      "沿着接单、定位、抓取、放置、复核画流程图。逐段记录等待时间和返工，区分看不清、拿不稳、放错筐。先用分格料箱和条码提示做低成本对照。",
-      "如果瓶颈是扫码排队，缩短机械臂动作时间能改善整班产量吗？"
+      "画出人现在怎么做",
+      "把工作拆成找货、拿起、放下、复核四步。请同学扮演操作员和复核员，各记一次等待与返工。若两盒糖只差净含量，换个朝向、增加隔板或扫码，可能比换模型更省钱。",
+      "把最费时间的一步圈出来。若大家都在等扫码，机械臂快一倍能多交付几单？"
     ],
     [
-      "示范里藏着选择偏差",
-      "DROID 与 Open X-Embodiment 展示了不同现场及设备的数据组织方式。示范中出现过的物体、视角和动作决定了哪些条件有证据支持。把新品和新货架留到独立测试。",
-      "整段录像按日期和批次划分，避免同一次操作的相邻画面同时进入训练和测试。"
+      "从示范到独立考试",
+      "一段示范把机器人看到的画面、接到的目标和随后做的动作按时间排在一起。DROID 论文展示了如何在许多现场收集示范。测试时要另外留出没见过的包装、时间段或门店，否则模型可能只是认出了熟悉的背景。可以把它想成练习题和考卷。只换订单顺序，考的是熟练程度。换一批从没出现过的包装，才更接近新品上架。",
+      "把同一段视频切成相邻两帧，一帧用来教、一帧用来考。讨论这种测试为什么容易高估效果。"
     ],
     [
-      "让错误进入统计",
-      "一次任务从接单算起，到核验通过或超时结束。重复抓取仍算同一任务。分别报告首次自主成功、重试后成功、人工接管、失败，并记录破损。",
-      "假设 100 单中首次成功 80 单，重试成功 10 单，人工救回 7 单，失败 3 单。最终交付 97 单，其中自主完成 90 单。"
+      "抓到了，订单就算成功吗？",
+      "从接单开始计时，到核验通过或超时结束。一次下单后即使重抓三次也只算一个任务。把每单归入首次自主通过、重试后自主通过、人工救回、最终失败中的一类，再单独标记破损。",
+      "课堂算例：100 单中四类分别为 80、10、7、3 单。首次自主通过率 80%，含重试的自主通过率 90%，最终交付率 97%。向客户报哪个数字？"
     ],
     [
-      "谁承担停机成本",
-      "按完整班次算账。将设备租赁、集成分摊、值守、维修、能耗和错件损失相加，除以合格交付件数。用同一批订单与人工方案比较。",
-      "先用匿名订单和作业录像做离线研究。涉及真机的试点由场地方专业人员评估和组织。以上仓库为研讨假设。"
+      "把人的时间也算进账单",
+      "把同一班次的设备租金、改造分摊、值守人工、维修、能耗和错件损失加起来，除以通过复核的件数。用同样的品种、订单量和验收标准，与人工方案比较。没有数据的项先写“待实测”。",
+      "下方均为教学情境。只做纸面模拟和授权资料分析，不操作真实设备。先问谁有权决定试用、谁每天处理异常、谁最终付费。"
     ]
   ],
-  problems: [
+  "problems": [
     {
-      title: "混装箱里，哪类货最值得先做？",
-      short: "先选择一类高频商品，比较人工分格、条码提示与视觉抓取的首次正确放置率。",
-      users: "拣货员、复核员、仓库运营主管",
-      assumption: "混装定位是主要瓶颈，自动化的额外收益足以覆盖改造成本。",
-      questions: [
+      "title": "混装箱里，哪类货最值得先做？",
+      "short": "在订单分拣实验中，同一人对着混放和分格的茶盒各拣四单。记下两轮首次选对的单数，看看错在品名还是重量。换人后颠倒两轮顺序再试。",
+      "users": "拣货员、复核员、仓库运营主管",
+      "assumption": "如果错误大多来自同名不同规格的包装，分格摆放后仍然频繁拿错，仓库才可能愿意为自动识别付费。",
+      "questions": [
         "遮挡、反光和相似包装各占多少错件？",
         "先改料箱能节省多少时间？",
         "什么比例的破损会让试点终止？"
       ],
-      cardIds: [
+      "cardIds": [
         "cliport",
-        "r3m",
-        "act"
+        "gripper",
+        "openvla"
       ]
     },
     {
-      title: "换新品要花几天？",
-      short: "追踪一次换款，从收集示范到通过新旧商品联合验收，比较新增工时。",
-      users: "新品运营、集成工程师、现场培训员",
-      assumption: "复用已有示范能缩短上线周期，并维持旧商品的操作表现。",
-      questions: [
+      "title": "换新品要花几天？",
+      "short": "给原来的两款糖加一种外观相似的新规格。先让同伴只看旧说明分拣，再补一张新品示例重试。记录改说明用了多久、哪些旧品反而分错了。",
+      "users": "新品运营、集成工程师、现场培训员",
+      "assumption": "复用已有示范能缩短上线周期，并维持旧商品的操作表现。",
+      "questions": [
         "新品有多少没见过的材质？",
         "谁负责采集和复核示范？",
         "旧品表现下降多少需要回退？"
       ],
-      cardIds: [
+      "cardIds": [
         "droid",
         "octo",
         "libero"
       ]
     },
     {
-      title: "异常接管会吃掉多少收益？",
-      short: "按整班记录错抓、停顿与人工恢复，把接管排队时间计入每件成本。",
-      users: "值班主管、设备服务商、采购负责人",
-      assumption: "高峰时异常足够分散，一名值守人员能及时帮助多个工位。",
-      questions: [
+      "title": "一人照看多台设备，忙得过来吗？",
+      "short": "画三条设备时间线，给每台设备各安排两次停顿。假设每次恢复要一分钟，用一支笔代表唯一的值班员。遇到两台同时停，算算另一台要等多久。",
+      "users": "值班主管、设备服务商、采购负责人",
+      "assumption": "高峰时异常足够分散，一名值守人员能及时帮助多个工位。",
+      "questions": [
         "接管请求会同时到来吗？",
-        "从报警到恢复的第 95 百分位耗时是多少？",
+        "把等待时间从短到长排列，最慢的那几单耽误了多久？",
         "按合格件收费时谁承担损耗？"
       ],
-      cardIds: [
+      "cardIds": [
         "saycan",
         "openvla",
         "simpler"
       ]
     }
   ],
-  promptGroups: [
+  "promptGroups": [
     {
-      title: "客户到底卡在哪一步？",
-      label: "01 / 现场流程",
-      questions: [
-        "谁负责扫码复核，谁负责处理退货？",
-        "按商品类型拆开每段等待时间，哪段最慢？",
-        "换料箱或条码提示能否解决同一问题？"
+      "title": "客户到底卡在哪一步？",
+      "label": "01 / 现场流程",
+      "questions": [
+        "谁每天执行这项工作，谁核对结果，出了错谁返工？",
+        "把一次任务拆成找、拿、放、核验，哪一步让下一位同学等得最久？",
+        "增加隔板、图片或编号后，还剩哪种错误值得用机器人解决？"
       ]
     },
     {
-      title: "模型看到了哪些货？",
-      label: "02 / 数据覆盖",
-      questions: [
-        "新品、反光袋、遮挡件各占多少？",
+      "title": "测试时会遇到哪些没见过的情况？",
+      "label": "02 / 数据覆盖",
+      "questions": [
+        "故意换一件物品、一个位置或一种光照，结果会变吗？",
         "训练集和测试集是否共享同一段视频？",
-        "谁能授权使用仓内录像，如何遮蔽面单？"
+        "谁能授权使用现场录像，如何遮蔽人脸和订单信息？"
       ]
     },
     {
-      title: "怎么定义成功一次？",
-      label: "03 / 动作与核验",
-      questions: [
+      "title": "怎么定义成功一次？",
+      "label": "03 / 动作与核验",
+      "questions": [
         "掉落后重抓如何记账？",
-        "拿对商品却放错筐算什么？",
+        "东西拿对了，位置或朝向错了，下一位还能继续工作吗？",
         "怎样独立核验数量、规格和破损？"
       ]
     },
     {
-      title: "遇到例外怎么办？",
-      label: "04 / 异常接管",
-      questions: [
+      "title": "遇到例外怎么办？",
+      "label": "04 / 异常接管",
+      "questions": [
         "何时停止自动尝试并交给现场人员？",
         "高峰时谁响应，等待多长？",
-        "现场负责人如何决定暂停和恢复试点？"
+        "出现哪种错误时，负责人应暂停试点？恢复前要看什么证据？"
       ]
     },
     {
-      title: "客户愿意为哪项结果付费？",
-      label: "05 / 商业验证",
-      questions: [
-        "按设备租赁还是按合格件付费？",
+      "title": "客户愿意为哪项结果付费？",
+      "label": "05 / 商业验证",
+      "questions": [
+        "租用一台设备和按每次合格交付付费，哪种更适合淡旺季变化？",
         "将维修和人工接管算进去还划算吗？",
         "用哪项整班数据决定是否续约？"
       ]
     }
   ],
-  benchmark: {
-    title: "同一仿真基准下，换物体和换目标谁更难？",
-    note: "OpenVLA 附录 E 表 12。各任务组每种方法按 3 个随机种子、每个种子 500 次试验统计。数值为成功率均值 ± 标准误，单位 %。训练起点不同，仿真成绩不能换算为仓库吞吐量。",
-    headers: [
+  "benchmark": {
+    "title": "同一套模拟考试，为什么换个题型就换了第一名？",
+    "note": "读 OpenVLA 附录 E 表 12。每个格子表示一种方法在一组模拟任务上的成功率（%），使用三个随机种子，每个种子测 500 次，± 后是均值的标准误。先看“物体变化”列，92.5 是该列最高值。再看“目标变化”列，领先的换成了 Octo。训练起点不同，不能把差异全归给模型结构，也不能换算成仓库每小时出货量。",
+    "headers": [
       "方法",
       "空间布局",
       "物体变化",
@@ -136,7 +136,7 @@ export const robot: Material = {
       "长任务",
       "平均"
     ],
-    rows: [
+    "rows": [
       [
         "Diffusion Policy 从头训练",
         "78.3 ± 1.1",
@@ -162,505 +162,1024 @@ export const robot: Material = {
         "76.5 ± 0.6"
       ]
     ],
-    sourceIds: [
+    "sourceIds": [
       "R16",
       "R14"
     ]
   },
-  sources: [
-    {id:'G01',title:'2F Adaptive Grippers · Product Catalogue',publisher:'Robotiq',year:'2021',kind:'厂商资料',url:'https://distributors.robotiq.com/hubfs/Robotiq%20Kits%20for%20Partners/UR%20Robotiq%20Kit%20for%20Partners/Robotiq%20Essentials/Catalogue/Robotiq%20Product%20Catalogue_2021_10.pdf#page=12'},
+  "sources": [
     {
-      id: "R1",
-      title: "CLIPort: What and Where Pathways for Robotic Manipulation",
-      publisher: "Mohit Shridhar 等 · arXiv",
-      year: "2021",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2109.12098"
+      "id": "G01",
+      "title": "2F Adaptive Grippers · Product Catalogue",
+      "publisher": "Robotiq",
+      "year": "2021",
+      "kind": "厂商资料",
+      "url": "https://distributors.robotiq.com/hubfs/Robotiq%20Kits%20for%20Partners/UR%20Robotiq%20Kit%20for%20Partners/Robotiq%20Essentials/Catalogue/Robotiq%20Product%20Catalogue_2021_10.pdf#page=12"
     },
     {
-      id: "R2",
-      title: "R3M: A Universal Visual Representation for Robot Manipulation",
-      publisher: "Suraj Nair 等 · arXiv",
-      year: "2022",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2203.12601"
+      "id": "R1",
+      "title": "CLIPort: What and Where Pathways for Robotic Manipulation",
+      "publisher": "Mohit Shridhar 等 · arXiv",
+      "year": "2021",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2109.12098"
     },
     {
-      id: "R3",
-      title: "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
-      publisher: "Michael Ahn 等 · arXiv",
-      year: "2022",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2204.01691"
+      "id": "R2",
+      "title": "R3M: A Universal Visual Representation for Robot Manipulation",
+      "publisher": "Suraj Nair 等 · arXiv",
+      "year": "2022",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2203.12601"
     },
     {
-      id: "R4",
-      title: "RT-1: Robotics Transformer for Real-World Control at Scale",
-      publisher: "Anthony Brohan 等 · arXiv",
-      year: "2022",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2212.06817"
+      "id": "R3",
+      "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      "publisher": "Michael Ahn 等 · arXiv",
+      "year": "2022",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2204.01691"
     },
     {
-      id: "R5",
-      title: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
-      publisher: "Anthony Brohan 等 · arXiv",
-      year: "2023",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2307.15818"
+      "id": "R4",
+      "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+      "publisher": "Anthony Brohan 等 · arXiv",
+      "year": "2022",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2212.06817"
     },
     {
-      id: "R6",
-      title: "OpenVLA: An Open-Source Vision-Language-Action Model",
-      publisher: "Moo Jin Kim 等 · arXiv",
-      year: "2024",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2406.09246"
+      "id": "R5",
+      "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      "publisher": "Anthony Brohan 等 · arXiv",
+      "year": "2023",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2307.15818"
     },
     {
-      id: "R7",
-      title: "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
-      publisher: "Alexander Khazatsky 等 · arXiv",
-      year: "2024",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2403.12945"
+      "id": "R6",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "publisher": "Moo Jin Kim 等 · arXiv",
+      "year": "2024",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2406.09246"
     },
     {
-      id: "R8",
-      title: "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
-      publisher: "Open X-Embodiment Collaboration · arXiv",
-      year: "2023",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2310.08864"
+      "id": "R7",
+      "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+      "publisher": "Alexander Khazatsky 等 · arXiv",
+      "year": "2024",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2403.12945"
     },
     {
-      id: "R9",
-      title: "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
-      publisher: "Tony Z. Zhao 等 · arXiv",
-      year: "2023",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2304.13705"
+      "id": "R8",
+      "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+      "publisher": "Open X-Embodiment Collaboration · arXiv",
+      "year": "2023",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2310.08864"
     },
     {
-      id: "R10",
-      title: "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
-      publisher: "Zipeng Fu 等 · arXiv",
-      year: "2024",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2401.02117"
+      "id": "R9",
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "publisher": "Tony Z. Zhao 等 · arXiv",
+      "year": "2023",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2304.13705"
     },
     {
-      id: "R11",
-      title: "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
-      publisher: "Cheng Chi 等 · arXiv",
-      year: "2023",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2303.04137"
+      "id": "R10",
+      "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
+      "publisher": "Zipeng Fu 等 · arXiv",
+      "year": "2024",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2401.02117"
     },
     {
-      id: "R12",
-      title: "π₀: A Vision-Language-Action Flow Model for General Robot Control",
-      publisher: "Kevin Black 等 · arXiv",
-      year: "2024",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2410.24164"
+      "id": "R11",
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "publisher": "Cheng Chi 等 · arXiv",
+      "year": "2023",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2303.04137"
     },
     {
-      id: "R13",
-      title: "Octo: An Open-Source Generalist Robot Policy",
-      publisher: "Octo Model Team · arXiv",
-      year: "2024",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2405.12213"
+      "id": "R12",
+      "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+      "publisher": "Kevin Black 等 · arXiv",
+      "year": "2024",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2410.24164"
     },
     {
-      id: "R14",
-      title: "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
-      publisher: "Bo Liu 等 · arXiv",
-      year: "2023",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2306.03310"
+      "id": "R13",
+      "title": "Octo: An Open-Source Generalist Robot Policy",
+      "publisher": "Octo Model Team · arXiv",
+      "year": "2024",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2405.12213"
     },
     {
-      id: "R15",
-      title: "Evaluating Real-World Robot Manipulation Policies in Simulation",
-      publisher: "Xuanlin Li 等 · arXiv",
-      year: "2024",
-      kind: "论文原稿",
-      url: "https://arxiv.org/abs/2405.05941"
+      "id": "R14",
+      "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+      "publisher": "Bo Liu 等 · arXiv",
+      "year": "2023",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2306.03310"
     },
     {
-      id: "R16",
-      title: "OpenVLA · 附录 E，表 12 与评估协议",
-      publisher: "Kim 等 · arXiv",
-      year: "2024",
-      kind: "基准原表",
-      url: "https://arxiv.org/html/2406.09246v3"
+      "id": "R15",
+      "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+      "publisher": "Xuanlin Li 等 · arXiv",
+      "year": "2024",
+      "kind": "论文原稿",
+      "url": "https://arxiv.org/abs/2405.05941"
+    },
+    {
+      "id": "R16",
+      "title": "OpenVLA · 附录 E，表 12 与评估协议",
+      "publisher": "Kim 等 · arXiv",
+      "year": "2024",
+      "kind": "基准原表",
+      "url": "https://arxiv.org/html/2406.09246v3"
+    },
+    {
+      "id": "R17",
+      "title": "RT-1 · 任务种类、实机采集时间与示例",
+      "url": "https://robotics-transformer1.github.io/",
+      "year": "2022",
+      "publisher": "论文作者团队",
+      "kind": "官方项目页"
+    },
+    {
+      "id": "R18",
+      "title": "RT-2 · 语言与动作迁移实验",
+      "url": "https://robotics-transformer2.github.io/",
+      "year": "2023",
+      "publisher": "论文作者团队",
+      "kind": "官方项目页"
+    },
+    {
+      "id": "R19",
+      "title": "SayCan · 指令规划与真实执行",
+      "url": "https://say-can.github.io/",
+      "year": "2022",
+      "publisher": "论文作者团队",
+      "kind": "官方项目页"
+    },
+    {
+      "id": "R20",
+      "title": "SIMPLER · 仿真与实机配对评测",
+      "url": "https://simpler-env.github.io/",
+      "year": "2024",
+      "publisher": "论文作者团队",
+      "kind": "官方项目页"
+    },
+    {
+      "id": "R21",
+      "title": "CLIPort · 折布、装箱与清扫的实机演示",
+      "url": "https://cliport.github.io/",
+      "year": "2021",
+      "publisher": "CLIPort 作者团队",
+      "kind": "官方项目页"
     }
   ],
-  cards: [
+  "cards": [
     {
-      id: 'gripper', category: '末端执行器', title: '双指自适应夹爪', subtitle: '包装尺寸与夹取方式',
-      summary: '机械臂把末端执行器送到目标位置，夹爪决定能否稳定接触货物。先按包装宽度、易损性和可接触表面划分商品。',
-      facts: [{label:'2F-85 行程',value:'85 mm'},{label:'2F-140 行程',value:'140 mm'}],
-      limitations: ['目录行程只描述开合范围，无法反映软包装变形或堆叠遮挡。'],
-      venture: '给仓库做可抓取商品筛选，用实测破损和重试率决定哪些订单交给人工。',
-      notConclude: '开口更大不能推出吞吐更高。', prompts: ['哪些包装会打滑？','把人工接管算入后还有多少收益？'], sourceIds:['G01'],
-    },
-    {
-      id: "cliport",
-      category: "视觉定位",
-      title: "CLIPort",
-      subtitle: "识别目标与定位落点",
-      summary: "语义通路理解要拿什么，空间通路估计在哪里取放。把商品选错和位置选错分开记录。",
-      facts: [
+      "id": "gripper",
+      "category": "末端执行器",
+      "title": "双指自适应夹爪",
+      "subtitle": "够得着，也要拿得稳",
+      "summary": "机械臂把“手”送到目标处，夹爪负责接触货物。用尺子量出包装宽度，只能完成第一轮筛选。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "图像与语言"
+          "label": "2F-85 行程",
+          "value": "85 mm"
         },
         {
-          label: "关注输出",
-          value: "抓取点与放置点"
+          "label": "2F-140 行程",
+          "value": "140 mm"
         }
       ],
-      limitations: [
-        "俯视图可能看不到侧面规格。"
+      "limitations": [
+        "目录行程只描述开合范围，无法反映软包装变形或堆叠遮挡。"
       ],
-      venture: "开发错件回放工具，定位识别和放置各自的损失。",
-      notConclude: "选对位置不能证明包装完好。",
-      prompts: [
-        "两种规格只差一行小字怎么办？",
-        "换筐位后哪类错误增多？"
+      "venture": "给仓库做可抓取商品筛选，用实测破损和重试率决定哪些订单交给人工。",
+      "notConclude": "开口更大不能推出吞吐更高。",
+      "prompts": [
+        "两盒糖一样宽，一盒是硬纸盒，一盒是软袋。夹得住和不压坏，分别怎么验收？",
+        "把人工接管算入后还有多少收益？"
       ],
-      sourceIds: [
-        "R1"
-      ]
+      "sourceIds": [
+        "G01"
+      ],
+      "plain": {
+        "what": "像用两根手指捏盒子。指头能张多开、接触哪一面，都会影响抓取。",
+        "advantage": "换一批形状相近的盒子，可以先沿用同一套工具评估。",
+        "drawback": "软袋会变形，薄盒可能被压凹，堆得太密还可能没有空间下手。",
+        "solves": "给商品画一张“可抓位置图”，把容易破损的品类留给人工。",
+        "factsNote": "厂商标的是夹爪行程。读规格时先核对型号和单位，再记录包装受压后的状态。"
+      }
     },
     {
-      id: "r3m",
-      category: "视觉定位",
-      title: "R3M",
-      subtitle: "从人类视频学习视觉特征",
-      summary: "先通过人类活动视频学习场景特征，再用机器人示范学习动作。可用相同示范量比较视觉编码器。",
-      facts: [
+      "id": "cliport",
+      "category": "视觉定位",
+      "title": "CLIPort",
+      "subtitle": "找对东西，也要放对地方",
+      "summary": "给出“红盒放蓝筐”的要求，模型把辨认物品与寻找取放位置结合起来。货选错、筐放错是两种不同的错误。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "人类活动视频"
+          "label": "仿真任务",
+          "value": "10 项"
         },
         {
-          label: "关注输出",
-          value: "视觉特征"
+          "label": "实物任务",
+          "value": "9 项"
         }
       ],
-      limitations: [
+      "limitations": [
+        "俯视图可能看不到侧面规格。",
+        "在平整桌面上折一块布，与从一堆退货里找出袖口、抚平褶皱、露出尺码标，难度相差很大。"
+      ],
+      "venture": "开发错件回放工具，定位识别和放置各自的损失。",
+      "notConclude": "选对位置不能证明包装完好。",
+      "prompts": [
+        "如果薄荷糖的大小规格印在盒底，应该增加示范，还是先把标签露出来？",
+        "看折布视频，暂停在第一次抓取前。哪一角最容易拿错？拿偏后下一步会怎样？"
+      ],
+      "sourceIds": [
+        "R1",
+        "R21"
+      ],
+      "plain": {
+        "what": "一路读懂“红盒”和“蓝筐”，另一路在桌面上标出应该从哪里拿、放到哪里。",
+        "advantage": "同一套模型可以练习不同的桌面任务，例如装箱、叠布。",
+        "drawback": "若规格印在被遮住的一侧，俯视图里可能根本没有答案。",
+        "solves": "找两种相同包装的商品，比较补拍侧面和直接扫码能减少多少错件。",
+        "factsNote": "打开作者项目页，看折布与清扫豆子的演示。作者用 179 对图像和动作训练同一套模型，覆盖 9 种实物任务。一次折布可能包含多个动作，因此不能把 179 当成完整折布次数。"
+      }
+    },
+    {
+      "id": "r3m",
+      "category": "视觉定位",
+      "title": "R3M",
+      "subtitle": "先学会看，再练习动手",
+      "summary": "先让模型从人类活动视频中学习识别画面变化，再用机器人示范教它行动。两步分开，便于检验哪一步值得投入。",
+      "facts": [
+        {
+          "label": "模拟操作",
+          "value": "12 项任务"
+        },
+        {
+          "label": "公寓实机示例",
+          "value": "20 次示范"
+        }
+      ],
+      "limitations": [
         "手持视角和仓库固定视角存在差异。"
       ],
-      venture: "用少量新品录像评估迁移价值。",
-      notConclude: "人类拿得稳不代表夹具能拿稳。",
-      prompts: [
+      "venture": "用少量新品录像评估迁移价值。",
+      "notConclude": "人类拿得稳不代表夹具能拿稳。",
+      "prompts": [
         "换光照后表现怎样？",
         "多少示范能达到同一门槛？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R2"
-      ]
+      ],
+      "plain": {
+        "what": "看许多第一人称视频后，模型能把画面压缩为一组特征，供下游程序选择动作。",
+        "advantage": "可以固定负责看图的部分，集中训练动作，尝试节省现场示范。",
+        "drawback": "人在移动时看到的角度不同于货架上的固定摄像头。",
+        "solves": "让两套方法使用相同的新品示范，比较换灯光后还能完成几单。",
+        "factsNote": "20 次来自论文的公寓机械臂实验。要估算仓库所需次数，还要看商品种类和环境变化。"
+      }
     },
     {
-      id: "saycan",
-      category: "任务规划",
-      title: "SayCan",
-      subtitle: "从候选技能中挑选可行步骤",
-      summary: "把语言模型判断的任务相关性与机器人完成技能的可行性结合，选出下一步。",
-      facts: [
+      "id": "saycan",
+      "category": "任务规划",
+      "title": "SayCan",
+      "subtitle": "想做的下一步，设备做得到吗？",
+      "summary": "语言模型提出哪些步骤有助于完成目标，机器人再根据当前环境估计每个已学动作能否成功。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "高层目标与当前状态"
+          "label": "自然语言任务",
+          "value": "101 项"
         },
         {
-          label: "关注输出",
-          value: "已学技能"
+          "label": "评测场景",
+          "value": "2 个厨房环境"
         }
       ],
-      limitations: [
+      "limitations": [
         "技能库中缺失的操作无法凭语言补齐。"
       ],
-      venture: "做工位能力清单，让不支持的订单提前分流。",
-      notConclude: "可行性分数不能充当安全认证。",
-      prompts: [
+      "venture": "做工位能力清单，让不支持的订单提前分流。",
+      "notConclude": "可行性分数不能充当安全认证。",
+      "prompts": [
         "两项技能都低分时怎么办？",
         "谁来维护技能库？"
       ],
-      sourceIds: [
-        "R3"
-      ]
+      "sourceIds": [
+        "R3",
+        "R19"
+      ],
+      "plain": {
+        "what": "把“收拾桌面”拆开，先问拿杯子有没有帮助，再问杯子此刻是否在可操作范围内。",
+        "advantage": "可以检查失败发生在安排步骤时，还是执行某一步时。",
+        "drawback": "技能库里没有的动作，写得再清楚也可能做不到。",
+        "solves": "列出工位能办的事，遇到超出能力的订单就先让人确认。",
+        "factsNote": "在项目页找办公室厨房和模拟办公室厨房的示例。计划合理与任务完成要分开计数。"
+      }
     },
     {
-      id: "rt",
-      category: "任务规划",
-      title: "RT-1 与 RT-2",
-      subtitle: "从机器人示范到视觉语言迁移",
-      summary: "RT-1 从多任务真实操作学习控制，RT-2 将机器人动作表示为符号，与视觉语言任务联合训练。",
-      facts: [
+      "id": "rt",
+      "category": "任务规划",
+      "title": "RT-1 与 RT-2",
+      "subtitle": "换一种说法，还能照做吗？",
+      "summary": "RT-1 从多种实机操作中学习控制。RT-2 把动作写成一串符号，让模型在学习看图和读文字的同时练习操作。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "图像与指令"
+          "label": "RT-1 采集规模",
+          "value": "13 台机器人"
         },
         {
-          label: "关注输出",
-          value: "动作符号"
+          "label": "RT-1 操作记录",
+          "value": "超过 13 万段"
         }
       ],
-      limitations: [
+      "limitations": [
         "熟悉物体的词义和具备处理该物体的动作经验有差距。"
       ],
-      venture: "将商品别名和包装变化拆成两套验收题。",
-      notConclude: "语义推理不能替代订单系统的身份核验。",
-      prompts: [
+      "venture": "将商品别名和包装变化拆成两套验收题。",
+      "notConclude": "语义推理不能替代订单系统的身份核验。",
+      "prompts": [
         "换商品别名后会抓错吗？",
         "模糊指令如何交给人确认？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R4",
-        "R5"
-      ]
+        "R5",
+        "R17",
+        "R18"
+      ],
+      "plain": {
+        "what": "同一盒商品，有人按品牌点单，有人按用途描述。模型尝试把这些话与画面和动作联系起来。",
+        "advantage": "可以研究换说法后模型是否仍能选对物件。",
+        "drawback": "认识“易碎”两个字，仍可能不知道怎样拿起具体包装。",
+        "solves": "用同一批实物分别考商品别名和包装换款，查明错误来自哪里。",
+        "factsNote": "这里两项都是 RT-1 的数据采集规模。RT-2 项目页另有动作编码示例，两代模型不能据此比较胜负。"
+      }
     },
     {
-      id: "openvla",
-      category: "任务规划",
-      title: "OpenVLA",
-      subtitle: "图像和语言直接生成动作",
-      summary: "模型从观察图像和任务文字预测动作序列中的离散符号。用同一张图替换订单描述，能检验是否真正参考指令。",
-      facts: [
+      "id": "openvla",
+      "category": "任务规划",
+      "title": "OpenVLA",
+      "subtitle": "让同一幅画面对应不同指令",
+      "summary": "输入相机画面和任务描述，模型输出机器人下一步动作的编码。换一条指令，观察动作是否也跟着变。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "图像与自然语言"
+          "label": "模型规模",
+          "value": "70 亿参数"
         },
         {
-          label: "关注输出",
-          value: "离散动作符号"
+          "label": "训练示范",
+          "value": "约 97 万段"
         }
       ],
-      limitations: [
+      "limitations": [
         "相邻商品外形接近时仍需额外核验。"
       ],
-      venture: "为多品种拣选设计成对指令测试。",
-      notConclude: "仿真平均成功率无法预测真实退货率。",
-      prompts: [
+      "venture": "为多品种拣选设计成对指令测试。",
+      "notConclude": "仿真平均成功率无法预测真实退货率。",
+      "prompts": [
         "更换目标后抓取点改变了吗？",
         "怎样发现模型忽略指令？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R6",
         "R16"
-      ]
+      ],
+      "plain": {
+        "what": "视觉、语言、动作三个英文词的首字母组成 VLA。它把“眼前有什么”和“要做什么”一起用于选择动作。",
+        "advantage": "可以从已有模型开始，补充新工位的示范，检验适配成本。",
+        "drawback": "如果训练中红盒总在左边，模型可能学会了往左伸手。",
+        "solves": "固定画面换目标，再固定目标换左右位置，分别统计错选次数。",
+        "factsNote": "论文摘要给出训练规模。看附录 E 表 12 的长任务列，微调后成功率为 53.7%，这是指定模拟任务的结果。"
+      }
     },
     {
-      id: "droid",
-      category: "数据采集",
-      title: "DROID",
-      subtitle: "记录多场地真实操作",
-      summary: "多地点采集的机器人轨迹允许按现场条件检验模型。给每批仓内示范标上工位、材质和异常原因。",
-      facts: [
+      "id": "droid",
+      "category": "数据采集",
+      "title": "DROID",
+      "subtitle": "给每段示范记清来龙去脉",
+      "summary": "一段轨迹记录一次操作随时间发生的变化。跨场地收集轨迹，有助于检查模型是否只适应某个房间。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "真实机器人示范"
+          "label": "示范轨迹",
+          "value": "约 7.6 万段"
         },
         {
-          label: "关注输出",
-          value: "多场景轨迹"
+          "label": "采集场景",
+          "value": "564 个"
         }
       ],
-      limitations: [
+      "limitations": [
         "公开数据的商品分布与目标仓库可能不同。"
       ],
-      venture: "提供新品示范采集和质量复核服务。",
-      notConclude: "轨迹总数无法说明罕见故障覆盖度。",
-      prompts: [
+      "venture": "提供新品示范采集和质量复核服务。",
+      "notConclude": "轨迹总数无法说明罕见故障覆盖度。",
+      "prompts": [
         "哪类失败从未被记录？",
         "如何划分外部测试仓？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R7"
-      ]
+      ],
+      "plain": {
+        "what": "像给运动录像配上动作记录，能对应到某一刻看到什么、手臂如何移动。",
+        "advantage": "按房间、任务和物体分组后，能查到哪些条件几乎没练过。",
+        "drawback": "成功示范可能很丰富，遇到异常后如何恢复却很少见。",
+        "solves": "为客户做示范清单，优先补齐高频失误对应的缺口。",
+        "factsNote": "摘要另列 84 项任务。场景数、任务数和示范次数各有含义，同一任务可能在多个场景反复采集。"
+      }
     },
     {
-      id: "octo",
-      category: "数据采集",
-      title: "Octo",
-      subtitle: "跨设备数据与策略微调",
-      summary: "Open X-Embodiment 汇集多类机器人经验。Octo 使用跨设备数据预训练，再适配新观察和动作空间。",
-      facts: [
+      "id": "octo",
+      "category": "数据采集",
+      "title": "Octo",
+      "subtitle": "换了设备，能沿用多少经验？",
+      "summary": "Octo 先用不同机器人收集的记录学习，再针对新相机、新夹具或新动作做额外训练，这一步叫微调。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "多机器人轨迹"
+          "label": "训练轨迹",
+          "value": "约 80 万段"
         },
         {
-          label: "关注输出",
-          value: "面向新设备的策略"
+          "label": "论文实验",
+          "value": "9 个机器人平台"
         }
       ],
-      limitations: [
+      "limitations": [
         "设备的相机位置、动作范围和控制频率不同。"
       ],
-      venture: "以达到相同验收线的调试工时给适配服务定价。",
-      notConclude: "共享数据无法消除现场调试。",
-      prompts: [
+      "venture": "以达到相同验收线的调试工时给适配服务定价。",
+      "notConclude": "共享数据无法消除现场调试。",
+      "prompts": [
         "新夹具需要多少示范？",
         "如何固定对照组训练预算？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R8",
         "R13",
         "R16"
-      ]
+      ],
+      "plain": {
+        "what": "像换一台相机后重新练习对焦，把已有经验和新设备的操作方法接起来。",
+        "advantage": "既可用文字说明目标，也可给一张摆好后的参考图。",
+        "drawback": "相机位置、可移动范围和动作频率不同，示范不能照搬。",
+        "solves": "客户更换工位时，比较从头训练和微调各需几小时人工。",
+        "factsNote": "论文使用了 Open X-Embodiment 的一批数据。9 个平台指论文实验范围，不能承诺兼容任意设备。"
+      }
     },
     {
-      id: "act",
-      category: "动作控制",
-      title: "ALOHA 与 ACT",
-      subtitle: "双臂遥操作与动作分块",
-      summary: "通过人类遥操作采集双臂示范。ACT 一次预测一段动作，通过时间集成协调重叠预测。",
-      facts: [
+      "id": "act",
+      "category": "动作控制",
+      "title": "ALOHA 与 ACT",
+      "subtitle": "一只手扶住，另一只手怎么配合？",
+      "summary": "ALOHA 允许人遥控两条机械臂示范。ACT 学习一次预测连续几步，把不同时刻对同一步的预测合在一起。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "双臂操作示范"
+          "label": "实机实验",
+          "value": "6 项精细任务"
         },
         {
-          label: "关注输出",
-          value: "多步关节动作"
+          "label": "示例任务",
+          "value": "开调料杯盖"
         }
       ],
-      limitations: [
+      "limitations": [
         "长动作段可能来不及响应包装滑动。"
       ],
-      venture: "验证固定工位中一手扶袋、一手取件的价值。",
-      notConclude: "实验室精细操作不能证明整班可靠性。",
-      prompts: [
+      "venture": "验证固定工位中一手扶袋、一手取件的价值。",
+      "notConclude": "实验室精细操作不能证明整班可靠性。",
+      "prompts": [
         "单臂加治具能否替代双臂？",
         "训练数据包含滑脱吗？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R9"
-      ]
+      ],
+      "plain": {
+        "what": "像练习装袋，先撑开袋口，再把物品放进去。两只手要按合适的顺序配合。",
+        "advantage": "连续预测能让前后动作更连贯，适合研究双手分工。",
+        "drawback": "袋子突然滑开时，之前预测的动作可能已经不合适。",
+        "solves": "把一手固定的位置换成支架，比较支架加单臂是否已经够用。",
+        "factsNote": "论文摘要的示范时长与成功表现对应特定实验。看视频时要问任务从什么姿态开始、在哪一步判定完成。"
+      }
     },
     {
-      id: "mobile",
-      category: "动作控制",
-      title: "Mobile ALOHA",
-      subtitle: "把移动底盘加入双臂操作",
-      summary: "全身遥操作让示范同时覆盖底盘和双臂。将到达工位、对准和操作分别计时，判断移动是否有价值。",
-      facts: [
+      "id": "mobile",
+      "category": "动作控制",
+      "title": "Mobile ALOHA",
+      "subtitle": "让机器人去找货，还是让货来找它？",
+      "summary": "移动底盘和双臂一起接受人的示范。把到达、对准、取物和返回分开计时，找出真正耗时的步骤。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "移动与双臂示范"
+          "label": "每项示范",
+          "value": "50 次"
         },
         {
-          label: "关注输出",
-          value: "全身动作"
+          "label": "实验任务示例",
+          "value": "开柜门放锅"
         }
       ],
-      limitations: [
+      "limitations": [
         "行走和等待会挤占有效作业时间。"
       ],
-      venture: "比较移动到货架与货箱送到固定工位的成本。",
-      notConclude: "移动演示不能证明适合人车混行现场。",
-      prompts: [
+      "venture": "比较移动到货架与货箱送到固定工位的成本。",
+      "notConclude": "移动演示不能证明适合人车混行现场。",
+      "prompts": [
         "每单有多少时间用于移动？",
         "通道拥堵如何影响等待？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R10"
-      ]
+      ],
+      "plain": {
+        "what": "固定在桌旁的手臂够不到远处的柜子，加上轮子后还要学会停在合适的位置。",
+        "advantage": "同一台设备有机会在多个地点连续完成任务。",
+        "drawback": "走动、等候和重新对准都占时间，可能挤掉真正抓取的时间。",
+        "solves": "在仓库平面图上比较移动取货与集中送料两条路线。",
+        "factsNote": "作者还结合静态 ALOHA 数据训练。不能把每项 50 次理解为全部训练资料，或当成新仓库的固定配置。"
+      }
     },
     {
-      id: "diffusion",
-      category: "动作控制",
-      title: "Diffusion Policy",
-      subtitle: "用去噪生成多步动作",
-      summary: "通过条件去噪生成可能的动作轨迹，执行一部分后结合新观察重新规划。可比较左右绕行两种示范。可与 π₀ 的流匹配路线对照生成机制。",
-      facts: [
+      "id": "diffusion",
+      "category": "动作控制",
+      "title": "Diffusion Policy",
+      "subtitle": "同一个目标，可以有多种拿法",
+      "summary": "从一段随机的动作序列开始，模型参考画面逐步修正。先执行其中一部分，再观察和重新规划。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "视觉观察与噪声"
+          "label": "原论文评估",
+          "value": "4 套基准"
         },
         {
-          label: "关注输出",
-          value: "连续动作段"
+          "label": "覆盖任务",
+          "value": "12 项"
         }
       ],
-      limitations: [
+      "limitations": [
         "生成和重规划需要时间。"
       ],
-      venture: "对柔性包装开展多种抓法的离线评估。",
-      notConclude: "动作平滑不代表物体未受损。",
-      prompts: [
+      "venture": "对柔性包装开展多种抓法的离线评估。",
+      "notConclude": "动作平滑不代表物体未受损。",
+      "prompts": [
         "如何测量观察到执行的延迟？",
         "重复尝试是否影响节拍？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R11",
         "R16",
         "R12"
-      ]
+      ],
+      "plain": {
+        "what": "从左绕和从右绕都能拿到杯子，直接取平均却可能撞上中间的纸盒。模型尝试生成一条完整的可选路线。",
+        "advantage": "适合研究同一目标下存在多种合理动作的情况。",
+        "drawback": "多轮修正要花时间，画面变化太快时，计划可能过时。",
+        "solves": "回看折衣视频，分清哪些动作可以有多种顺序，哪些步骤出错必须重来。",
+        "factsNote": "原论文在 4 套测试环境中评估了 12 个任务。看演示时，留意机械臂何时根据新画面调整动作。对照表是 OpenVLA 团队另做的实验。叠衣示例来自采用另一种方法的 π₀，三者的结果要分开读。"
+      }
     },
     {
-      id: "libero",
-      category: "评估验证",
-      title: "LIBERO",
-      subtitle: "区分换位置、换物体和换目标",
-      summary: "在模拟环境中按变化类型分组。用新品上线前后的同一批旧任务检查是否遗忘，另报新品成功率。",
-      facts: [
+      "id": "libero",
+      "category": "评估验证",
+      "title": "LIBERO",
+      "subtitle": "新本领学会了，老本领还在吗？",
+      "summary": "模拟任务可以分别改变物品位置、物品种类或目标。按变化类型出题，更容易发现整体平均数隐藏的失败。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "任务组与初始条件"
+          "label": "原始基准",
+          "value": "4 套任务集"
         },
         {
-          label: "关注输出",
-          value: "各组成功率"
+          "label": "合计",
+          "value": "130 项任务"
         }
       ],
-      limitations: [
+      "limitations": [
         "模拟器难以完整呈现柔性包装的接触过程。"
       ],
-      venture: "建立新品上线的回归测试服务。",
-      notConclude: "独立微调成绩无法证明连续学习能力。",
-      prompts: [
+      "venture": "建立新品上线的回归测试服务。",
+      "notConclude": "独立微调成绩无法证明连续学习能力。",
+      "prompts": [
         "平均值掩盖了哪类失败？",
         "旧品测试是否固定初始条件？"
       ],
-      sourceIds: [
+      "sourceIds": [
         "R14",
         "R16"
-      ]
+      ],
+      "plain": {
+        "what": "先教模型把杯子放进柜子，再教它整理碗碟，最后回头考放杯子，看有没有忘。",
+        "advantage": "固定起点后，多种方法可以重复做同一批模拟题。",
+        "drawback": "模拟的摩擦、材质和遮挡与现场可能不同。",
+        "solves": "新品上线时保留一套固定的旧品考题，发现退步就暂停扩展。",
+        "factsNote": "130 项指原始 LIBERO。OpenVLA 附录选用的长任务组和完整任务库不同，查表时先认清题目范围。"
+      }
     },
     {
-      id: "simpler",
-      category: "评估验证",
-      title: "SIMPLER",
-      subtitle: "检查仿真和真机是否一致",
-      summary: "通过缩小视觉与控制差异，研究仿真评估能否反映真实设备上的策略表现。先看方法排序，再核对误差。",
-      facts: [
+      "id": "simpler",
+      "category": "评估验证",
+      "title": "SIMPLER",
+      "subtitle": "模拟考试的排名，到现场还成立吗？",
+      "summary": "团队把相似任务放进模拟器和真实设备，比较不同方法的相对排名和实际成功率。",
+      "facts": [
         {
-          label: "研究输入",
-          value: "仿真与真机配对任务"
+          "label": "项目页平台",
+          "value": "Google Robot、WidowX"
         },
         {
-          label: "关注输出",
-          value: "表现差距与排序"
+          "label": "记录频率示例",
+          "value": "分别为 3、5 Hz"
         }
       ],
-      limitations: [
+      "limitations": [
         "更换设备后需要重新验证相关性。"
       ],
-      venture: "在实体试点前筛选候选策略，节约占线时间。",
-      notConclude: "排序一致也可能高估绝对成功率。",
-      prompts: [
+      "venture": "在实体试点前筛选候选策略，节约占线时间。",
+      "notConclude": "排序一致也可能高估绝对成功率。",
+      "prompts": [
         "哪个场景出现排序反转？",
         "应保留哪些真实任务做校验？"
       ],
-      sourceIds: [
-        "R15"
-      ]
+      "sourceIds": [
+        "R15",
+        "R20"
+      ],
+      "plain": {
+        "what": "让几套方法在两种环境做相似的题，看模拟中领先的那套是否在真机上也领先。",
+        "advantage": "有助于先筛掉不值得占用实体设备时间的方案。",
+        "drawback": "两边排名一致，成功率仍可能相差很远。",
+        "solves": "先用授权的历史试验记录，检查哪些模拟题常常把方法排错。",
+        "factsNote": "项目页视频每帧对应一次控制。Hz 表示每秒控制次数，不能直接换成每秒完成的订单量。"
+      }
     }
   ]
 }
+
+export const robotScenes: Scene[] = [
+  {
+    "title": "混装订单分拣",
+    "summary": "同样是薄荷糖，拿对颜色却拿错规格，算成功吗？从收到一张订单到把货放进正确的筐，找出最容易返工的一步。",
+    "tags": [
+      "混箱",
+      "遮挡",
+      "订单核验"
+    ],
+    "reality": "设想小仓库收到一箱混装商品。拣货员按订单查找、拿取和放置，复核员核对条码与数量。CLIPort 的取放实验可以帮助拆开“拿什么”和“放哪里”两个问题。",
+    "gap": "瓶子反光、标签被挡或夹爪压坏纸盒都可能拖慢交付。先看错误来自找货、抓取还是放置，再决定是否有必要添设备。",
+    "alternative": "没有网络时，用纸片做红茶和绿茶各三盒，分别写上 50、80、90 克。混放和分格各试一轮，每轮依次点选绿茶 80 克、红茶 50 克、绿茶 90 克、红茶 80 克。记录首次选对的单数。",
+    "boundary": "纸片只测试信息摆放和复核流程。真实破损、夹取稳定性和整班吞吐量仍待现场测量。",
+    "sourceIds": [
+      "R1",
+      "G01",
+      "R16",
+      "R21"
+    ],
+    "problems": robot.problems
+  },
+  {
+    "title": "服装退货复整",
+    "summary": "一件衬衫退回仓库，谁来决定它叠得合不合格？先把“整齐”改成两个人都能独立检查的标准。",
+    "tags": [
+      "柔性物品",
+      "双手配合",
+      "返工"
+    ],
+    "reality": "退回的衬衫已经通过质检。要重新上架，还得摊平、收好袖子、折到袋子能装下的尺寸，并让尺码标露在外面。先看 CLIPort 怎么折布，再看 π₀ 叠衣。想一想，视频里的最后一帧能让仓库直接装袋吗？",
+    "gap": "衣袖藏在下面，正面看着整齐也可能超厚。不同面料、尺码和初始褶皱都会改变动作难度，返工工时需要单记。",
+    "alternative": "用纸代布，在一角标尺码，画一个目标包装框。两人轮换徒手折与借助折衣板折，另两人在不知道方法的情况下独立验收。",
+    "boundary": "纸张不会像针织衫一样拉伸。演练能检验标准是否清楚，不能证明机器人能叠真衣服。",
+    "sourceIds": [
+      "R12",
+      "R1",
+      "R9",
+      "R11",
+      "R21"
+    ],
+    "problems": [
+      {
+        "title": "一件退回的衬衫，怎样才算叠好了？",
+        "short": "在四张同样大的纸上标出尺码，画一个装袋框。徒手折两次、照折线折两次。每次都看纸是否完全入框、尺码是否可见。两人独立判分，标出意见不一致的地方。",
+        "users": "复整员、质检员",
+        "assumption": "如果两位验收员对同一件衣服经常给出不同结论，先统一装袋尺寸和标签位置，可能比让机器人多练几次更能减少返工。",
+        "questions": [
+          "边角压线算不算合格？",
+          "两人在哪一件上意见不一致？",
+          "折衣板已经能解决多少问题？"
+        ],
+        "cardIds": [
+          "cliport",
+          "diffusion"
+        ]
+      },
+      {
+        "title": "衣服先由人铺平，能省下多少返工？",
+        "short": "从同样一叠纸开始，一轮由折叠者自己理齐，另一轮由同伴先铺平。把两个人用的时间相加，连同返工一起算，比较每件合格品花了多少人力。",
+        "users": "班组长、临时工",
+        "assumption": "预整理节省的返工超过额外人工时间。",
+        "questions": [
+          "谁负责摊平？",
+          "不同袖长分别要多久？",
+          "哪一步最常重来？"
+        ],
+        "cardIds": [
+          "act",
+          "droid"
+        ]
+      },
+      {
+        "title": "换季后要重新示范多少款？",
+        "short": "用大小不同的纸模拟换季。只用两种尺寸教同伴折法，留第三种做测试。记下补充说明花的时间，再回头检查原来两种尺寸还能否合格。",
+        "users": "服装品牌、设备服务商",
+        "assumption": "按面料复用经验比逐款重新训练便宜。",
+        "questions": [
+          "哪些新款不能沿用旧方法？",
+          "旧款有没有退步？",
+          "谁支付复验工时？"
+        ],
+        "cardIds": [
+          "octo",
+          "libero"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "货架补货与巡架",
+    "summary": "货架看起来空了，货可能只是退到了后排。先弄清该不该补，再讨论怎样搬。",
+    "tags": [
+      "门店",
+      "缺货",
+      "货架定位"
+    ],
+    "reality": "超市店员发现货架前排空了，先看后排有没有货，再去后仓取货、上架、登记。Mobile ALOHA 展示了打开双门吊柜、放入锅具的能力。门店还要先判断有没有必要跑这一趟。",
+    "gap": "空位和缺货容易混淆。找到空位、穿过通道和摆对商品是三件事，单看抓取次数会漏掉等待成本。",
+    "alternative": "对同一张模拟货架图，分别使用定时巡架和缺货提示。把白跑的趟数与漏掉的空位都记下来。",
+    "boundary": "纸上路线不能验证真实通道的安全性。课堂只做图上推演，不在营业区测试设备。",
+    "sourceIds": [
+      "R10",
+      "R3",
+      "R5"
+    ],
+    "problems": [
+      {
+        "title": "空位提醒会让店员白跑几趟？",
+        "short": "画六列两排的货架，让同伴遮住后排，再根据前排空位列补货单。揭开后排逐项核对，数一数哪些商品只要往前挪，哪些真的需要去后仓取。",
+        "users": "理货员、店长",
+        "assumption": "增加一个视角能减少无效补货。",
+        "questions": [
+          "谁提供真实库存？",
+          "后排还有货怎么判？",
+          "漏报和误报哪个更贵？"
+        ],
+        "cardIds": [
+          "r3m",
+          "cliport"
+        ]
+      },
+      {
+        "title": "一趟补几种货最划算？",
+        "short": "画一个后仓和三个货架，标出每段步数。对同样三张补货单，分别画出逐单往返和一次送完的路线。算总步数，也看最后一张单要等多久。",
+        "users": "夜班主管、补货员",
+        "assumption": "合并路线缩短路程且不会延误急单。",
+        "questions": [
+          "哪些货最急？",
+          "等待从何时算？",
+          "手推车也能实现吗？"
+        ],
+        "cardIds": [
+          "mobile",
+          "saycan"
+        ]
+      },
+      {
+        "title": "货架换位置，旧指令会送错吗？",
+        "short": "互换两个货架的位置，保留原编号。分别按照“门口左边”和“货架 03”送货，记录送错几件，并检查编号和货品清单是否同步更新。",
+        "users": "店员、陈列主管",
+        "assumption": "使用可核验的编号能降低换架后的错放率。",
+        "questions": [
+          "谁更新编号？",
+          "两种叫法冲突怎么办？",
+          "换位置后如何复验？"
+        ],
+        "cardIds": [
+          "rt",
+          "openvla",
+          "libero"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "小批量装配备料",
+    "summary": "每套零件都有螺钉、垫片和外壳。少一片会耽误下一站，先找出该在哪个环节检查。",
+    "tags": [
+      "小件",
+      "配套",
+      "复核"
+    ],
+    "reality": "工人按清单把零件放进分格托盘，下一站拿到整套才能开工。ACT 论文演示了双手配合装入电池。看视频时分别跟踪两只手，一只手在扶稳什么？如果只做备料，能否让托盘承担这部分工作？",
+    "gap": "一张顶视图可能看不见叠在一起的薄片。若错误要到装配时才发现，补送和等待也要算进损失。",
+    "alternative": "用有轮廓的纸质托盘作对照，在几套模拟订单中混入缺件、重件和错规格，记录能拦住几套。",
+    "boundary": "桌面演示不能证明工业精度或良品率。验收以整套核对为准，不把每次拿起零件都当成一套交付。",
+    "sourceIds": [
+      "R9",
+      "R1",
+      "G01"
+    ],
+    "problems": [
+      {
+        "title": "漏掉一片垫片，哪一站能发现？",
+        "short": "画四套零件托盘，故意让一套少一片垫片，另一套多放一片。请同伴先看空格，再对照数量清单。哪一种错误只看空格会漏掉？",
+        "users": "备料员、装配员",
+        "assumption": "带轮廓的托盘已能发现大部分缺件。",
+        "questions": [
+          "重叠件如何检查？",
+          "哪种错误最费时间？",
+          "还有多少漏检？"
+        ],
+        "cardIds": [
+          "cliport",
+          "r3m"
+        ]
+      },
+      {
+        "title": "一个固定支架能否省掉第二只手？",
+        "short": "让同伴把纸片插进容易滑动的纸盒。先由另一人扶住，再把盒子卡在两本书之间。各试三次，记录重新对齐次数和布置支架的时间。",
+        "users": "工艺员、采购员",
+        "assumption": "简单支架能覆盖高频规格。",
+        "questions": [
+          "哪些尺寸放不下？",
+          "换支架要多久？",
+          "节省的动作值得多少钱？"
+        ],
+        "cardIds": [
+          "act",
+          "gripper"
+        ]
+      },
+      {
+        "title": "新套件加入后，旧清单会出错吗？",
+        "short": "给原清单加一种同名不同尺寸的零件。混入两张旧订单，各做一次整套复核。逐件都能拿起来，为什么整套仍可能被退回？",
+        "users": "品控员、工艺负责人",
+        "assumption": "新旧订单能在同一工位共用流程。",
+        "questions": [
+          "如何区分版本？",
+          "谁批准替代件？",
+          "旧单退步多少要暂停？"
+        ],
+        "cardIds": [
+          "libero",
+          "octo",
+          "rt"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "食堂餐盘回收",
+    "summary": "高峰时餐盘积成一排。到底该加快分拣，还是先让大家更容易把餐具分开？",
+    "tags": [
+      "食堂",
+      "排队",
+      "人工接管"
+    ],
+    "reality": "食堂回收口要分开餐具、留意遗落物，再把餐具送去清洗。π₀ 做过桌面整理，Mobile ALOHA 展示过冲洗锅具。把镜头拉远，想象十个人同时来还餐盘，前一位留下一把钥匙，队伍会卡在哪一步？",
+    "gap": "演示里的一只干净碗无法代表叠在一起的湿碗。短时间集中到达时，一次卡顿就可能造成整排等待。",
+    "alternative": "用纸卡代替餐具，安排十份模拟餐盘先后到达。分别试颜色提示和集中分拣，比较高峰积压与人工处理次数。",
+    "boundary": "课堂不接触脏餐具。分对类别无法证明符合卫生要求，真实场地由管理方独立评估。",
+    "sourceIds": [
+      "R1",
+      "R10",
+      "R12",
+      "R21"
+    ],
+    "problems": [
+      {
+        "title": "入口多一个图标能少分几件？",
+        "short": "画出碗、筷、餐盘三个回收区，分别贴上文字和轮廓图。用相同的十张餐具纸片试两轮，数一数工作人员还得重新分几件。",
+        "users": "就餐者、回收员",
+        "assumption": "清晰图示能减少后续返工。",
+        "questions": [
+          "最容易混淆什么？",
+          "入口会排更久吗？",
+          "谁负责改标识？"
+        ],
+        "cardIds": [
+          "cliport",
+          "rt"
+        ]
+      },
+      {
+        "title": "碰到陌生物品，谁来接手？",
+        "short": "在模拟队列的第三张餐盘卡上放一张“钥匙”卡。比较全队暂停和交给专人登记两种做法，分别记录后面等了几人、钥匙最终归谁保管。",
+        "users": "现场主管、值守员",
+        "assumption": "预留人工核验位置能缩短整队等待。",
+        "questions": [
+          "谁接到提醒？",
+          "同时出现两件怎么办？",
+          "何时算处理完？"
+        ],
+        "cardIds": [
+          "saycan",
+          "openvla"
+        ]
+      },
+      {
+        "title": "午餐高峰租几台才够？",
+        "short": "假设连续三分钟分别来了 3、8、4 人，每个回收口每分钟处理 4 份。画出一个和两个回收口每分钟末的积压量，再讨论错峰是否更省钱。",
+        "users": "后勤采购、运营方",
+        "assumption": "节省的高峰工时能覆盖闲置时间的租金。",
+        "questions": [
+          "最长队列多长？",
+          "清洁时间算进去了吗？",
+          "淡季如何结算？"
+        ],
+        "cardIds": [
+          "simpler",
+          "mobile"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "共享实验室器材归位",
+    "summary": "课后桌面散着夹子、空盒和量尺。怎样让下一组一进门就能找到齐全的材料？",
+    "tags": [
+      "教学空间",
+      "物品归位",
+      "跨场地复用"
+    ],
+    "reality": "课程结束后，助教把文具放回指定抽屉，还要登记缺件。SayCan 的厨房案例把“这一步对目标有帮助吗”和“眼前能做到吗”分开判断。把这个思路搬到教室，清单上写着“收好白板笔”，可桌上只剩笔帽，系统应该如何记录？",
+    "gap": "“放回原处”依赖每个教室各自的规则。换一间房后，旧照片和旧标签都可能失效。",
+    "alternative": "让两组交换桌面，一组按文字说明收纳，一组按目标照片收纳。计时到下一组确认可以开始上课。",
+    "boundary": "只使用普通文具或图片，不处理化学品、样品及专业仪器。跨房间表现需要重新测试。",
+    "sourceIds": [
+      "R3",
+      "R13",
+      "R7"
+    ],
+    "problems": [
+      {
+        "title": "参考照片比文字清单更清楚吗？",
+        "short": "画六个格子放六件文具，分别提供文字清单和归位照片。让两位同伴按相反顺序各试一轮，记录错格数与用时，看看哪件文具最容易放错。",
+        "users": "助教、课程负责人",
+        "assumption": "照片能降低新助教理解规则的时间。",
+        "questions": [
+          "照片何时更新？",
+          "数量能看清吗？",
+          "少一件时如何提示？"
+        ],
+        "cardIds": [
+          "octo",
+          "openvla"
+        ]
+      },
+      {
+        "title": "缺了一件，还能继续收纳吗？",
+        "short": "从清单中挑一支笔，只留下笔帽。让同伴写出哪些物品可以照常收好、缺件如何登记，以及由谁确认。检查有没有把缺件误记成已归还。",
+        "users": "器材管理员、助教",
+        "assumption": "把异常单独登记能减少整桌等待。",
+        "questions": [
+          "什么缺件会影响下节课？",
+          "谁能确认替代品？",
+          "如何防止漏登？"
+        ],
+        "cardIds": [
+          "saycan",
+          "rt"
+        ]
+      },
+      {
+        "title": "第二间教室值得单独收费吗？",
+        "short": "把同一批文具搬到格子排列不同的第二间教室。列出能沿用的说明和必须重做的照片、标签，估算新增工时，讨论按教室还是按学期收费。",
+        "users": "实验教学中心、服务商",
+        "assumption": "复用第一间的经验能缩短第二间准备时间。",
+        "questions": [
+          "哪些布置可以沿用？",
+          "换光照会怎样？",
+          "谁承担每次更新？"
+        ],
+        "cardIds": [
+          "droid",
+          "libero",
+          "simpler"
+        ]
+      }
+    ]
+  }
+]

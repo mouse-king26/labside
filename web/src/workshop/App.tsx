@@ -1,3 +1,4 @@
+import Sprint from '../camp/Sprint'
 import { useLocation } from 'react-router-dom'
 import { useProgress, emptyCanvas, type CanvasData } from '../camp/progress'
 import Records from '../camp/Records'
@@ -132,7 +133,7 @@ function TechModal({ card, onClose, selected, onToggle }: { card: TechCard; onCl
           </div>
         </div>
         <footer className="modal-footer">
-          <span>{selected ? '已加入小组研读清单' : '每组选择 2–3 张深读'}</span>
+          <span>{selected ? '已加入小组研读清单' : '建议深读 2 张，最多选 3 张'}</span>
           <button className={selected ? 'button secondary' : 'button primary'} onClick={onToggle}>{selected ? <Check size={17} /> : <Plus size={17} />}{selected ? '已加入方案' : '加入研读清单'}</button>
         </footer>
       </section>
@@ -165,7 +166,7 @@ export default function Workshop({ username }: { username: string }) {
   const currentBackground = backgrounds.find((background) => background.id === selectedBackgroundId) ?? null
   const currentProblems = currentBackground ? getBackgroundProblems(currentBackground.id) : []
   const currentProblem = currentProblems.find((problem) => problem.id === problemId) ?? null
-  const recommendedCardIds = currentBackground ? [...new Set(problems.filter((problem) => problem.backgroundId === currentBackground.id).flatMap((problem) => problem.cardIds))] : []
+  const recommendedCardIds = currentProblem?.cardIds ?? []
   const chosenCards = cards.filter((card) => selectedCards.includes(card.id))
   const filteredCards = cards.filter((card) => {
     const inCategory = category === '全部' || card.category === category
@@ -235,8 +236,10 @@ export default function Workshop({ username }: { username: string }) {
   }
   const selectBackground = (id: string, navigate = false) => {
     const nextBackground = backgrounds.find((background) => background.id === id) ?? backgrounds[0]!
-    const nextProblem = getBackgroundProblems(nextBackground.id)[0]!
+    const nextProblem = (currentBackground?.id === id && currentProblem) || getBackgroundProblems(nextBackground.id)[0]!
 
+    setCategory('全部')
+    setQuery('')
     setProblemId(nextProblem.id)
     setToast(`已选择“${nextBackground.title}”，可在详情中更换问题`)
     if (navigate) window.setTimeout(() => goTo('library'), 50)
@@ -245,7 +248,10 @@ export default function Workshop({ username }: { username: string }) {
     const nextBackground = backgrounds.find((background) => background.id === backgroundId) ?? backgrounds[0]!
     const nextProblem = problems.find((problem) => problem.id === nextProblemId && problem.backgroundId === nextBackground.id) ?? getBackgroundProblems(nextBackground.id)[0]!
 
+    setCategory('全部')
+    setQuery('')
     setProblemId(nextProblem.id)
+    setRecommendedOnly(true)
     setToast(`已选择问题“${nextProblem.title}”，接下来组合技术`)
     window.setTimeout(() => goTo('library'), 50)
   }
@@ -304,7 +310,7 @@ export default function Workshop({ username }: { username: string }) {
           <span className="brand-mark"><BrainCircuit size={23} strokeWidth={1.6} /></span>
           <span>LAB<span>/</span>SIDE<small>科技成果转化实验室</small></span>
         </button>
-        <div className="header-meta"><span className="live-dot" />脑机接口 · 6–8 人 / 组</div>
+        <div className="header-meta"><span className="live-dot" />脑机接口 · 30 分钟研讨</div>
         <nav id="page-navigation" className={mobileMenu ? 'main-nav is-open' : 'main-nav'} aria-label="页面导航">
           {navGroups.map((group) => (
             <section className="nav-group" key={group.number}>
@@ -342,28 +348,36 @@ export default function Workshop({ username }: { username: string }) {
           </dialog>
           <div className="event-intro">
             <h2>活动介绍</h2>
-            <p>每组 6–8 人，先选一个康复场景中的具体困难，再挑选技术卡，轮流用 60 秒讲解证据与局限。最后在创业画布上写下方案，以及能推翻它的一次小实验。</p>
+            <p>先选一个康复场景中的具体困难，再挑选技术卡，轮流用 60 秒讲解证据与局限。最后在创业画布上写下方案，以及能推翻它的一次小实验。</p>
             <button className="text-button" onClick={() => goTo('background')}>进入共享背景<ArrowDown size={17} /></button>
           </div>
           <div className="hero-stats">
             <div><strong>06</strong><span>张背景卡<small>由小组自主选择</small></span></div>
             <div><strong>{cards.length}</strong><span>张技术证据卡<small>事实与边界并列</small></span></div>
-            <div><strong>2–3</strong><span>张小组深读<small>由成员领读讲解</small></span></div>
+            <div><strong>02</strong><span>张小组深读<small>由成员领读讲解</small></span></div>
             <div><strong>01</strong><span>个创业方案<small>明确最危险假设</small></span></div>
           </div>
         </section>
 
+        <Sprint path="/bci" problems={problems} cards={cards} selected={selectedCards} start={(problem,ids)=>{
+          setSelectedCards(ids)
+          setProblemId(problem.id)
+          setQuery('')
+          setCategory('全部')
+          setRecommendedOnly(true)
+          requestAnimationFrame(()=>goTo('library'))
+        }}/>
         <Guide path="/bci"/>
         <section className="brief-section" id="background">
           <div className="page-width">
             <SectionTitle eyebrow="01 / BACKGROUND" title="背景卡" intro="每组从六个真实场景中任选一个。打开卡片，先看清谁在什么流程中遇到困难、现有办法解决了什么、还有哪些缺口，再决定技术是否值得加入。" side={<div className="edition-stamp">小组自主选择<br /><strong>06 个方向</strong><span>ONE TEAM / ONE CONTEXT</span></div>} />
-            <BackgroundExplorer selectedId={currentBackground?.id ?? null} selectedProblemId={currentProblem?.id ?? null} onSelect={selectBackground} onSelectProblem={selectProblem} />
+            <BackgroundExplorer catalogue={{backgrounds,problems,sources}} selectedId={currentBackground?.id ?? null} selectedProblemId={currentProblem?.id ?? null} onSelect={selectBackground} onSelectProblem={selectProblem} />
           </div>
         </section>
 
         <section className="library-section" id="library">
           <div className="page-width">
-            <SectionTitle eyebrow="02 / TECHNOLOGY" title="技术卡片" intro="读参数，也读参数之外。全组共享同一技术池，只选 2–3 张深读，由一两位成员研读原始资料，再用 60 秒向全组解释：它是什么、哪里不足、对创业有什么启发。" side={<div className="selected-counter"><strong>{selectedCards.length}</strong><span>/ 3 张已选</span></div>} />
+            <SectionTitle eyebrow="02 / TECHNOLOGY" title="技术卡片" intro="找出标记为“已选”的两张卡。每位领读人用 60 秒解释这项技术解决什么问题、证据来自哪里，以及它做不到什么。" side={<div className="selected-counter"><strong>{selectedCards.length}</strong><span>/ 3 张已选</span></div>} />
             <div className="library-context-row"><span>当前背景：<strong>{currentBackground?.title ?? '尚未选择'}</strong> · 可复用技术池</span><button className={recommendedOnly ? 'active' : ''} onClick={() => setRecommendedOnly(!recommendedOnly)} aria-pressed={recommendedOnly} disabled={!currentBackground}>{recommendedOnly ? <Check size={15} /> : <Circle size={15} />}{recommendedOnly ? '正在只看本背景推荐' : '只看本背景推荐'}</button></div>
             <div className="library-tools">
               <div className="category-filter">{categories.map((item) => <button key={item} className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}{item !== '全部' && <span>{cards.filter((card) => card.category === item).length}</span>}</button>)}</div>
@@ -400,7 +414,7 @@ export default function Workshop({ username }: { username: string }) {
         </section>
 
         <section className="reading-section page-width" id="reading">
-          <SectionTitle eyebrow="03 / READING" title="研读讲解" intro="把资料读成组内共识。不要求每个人都读完整篇论文，由领读人承担检索与解释，其他成员负责质询；所有关键判断都要能回到原始来源。" />
+          <SectionTitle eyebrow="03 / READING" title="研读讲解" intro="领读人各选一张卡，找到原文里的表格、图或条款。先讲证据，再说一个它回答不了的问题。请同伴用自己的话复述，记下出处。" />
           <div className="reading-layout">
             <div className="reading-board" id="reading-list">
               <div className="reading-board-head"><span>本组研读清单</span><strong>{selectedCards.length} / 3</strong></div>
@@ -426,7 +440,7 @@ export default function Workshop({ username }: { username: string }) {
             </div>
             <aside className="role-board" id="roles">
               <div className="article-label">建议角色 / 可按人数兼任</div>
-              {['主持人：守住具体问题', '技术领读 ×2：解释证据', '临床质询：追问真实流程', '工程质询：追问系统约束', '商业质询：追问替代与支付', '记录与路演：收束方案'].map((role, index) => <div key={role}><span>0{index + 1}</span>{role}</div>)}
+              {['A 主持兼计时，明确用户与问题', 'B 领读第一张卡，解释原文证据', 'C 领读第二张卡，追问适用条件', 'D 记录方案，代表小组路演'].map((role, index) => <div key={role}><span>0{index + 1}</span>{role}</div>)}
               <p><ShieldAlert size={16} />领读不是“技术说了算”，每个角色都有否决不合理假设的责任。</p>
             </aside>
           </div>
@@ -434,7 +448,7 @@ export default function Workshop({ username }: { username: string }) {
 
         <section className="prompts-section" id="prompts">
           <div className="page-width">
-            <SectionTitle eyebrow="04 / QUESTIONS" title="工程质询" intro="在画产品之前，先过这五组问题。它们没有统一的“标准答案”；把不能回答的项留下来，标注需要检索的原始资料、需要实测的指标，或需要访谈的角色。" side={<div className="rule-chip"><CheckCircle2 size={17} />已讨论 {checkedPrompts.length} / 5</div>} />
+            <SectionTitle eyebrow="04 / QUESTIONS" title="工程质询" intro="30 分钟场次只选一组最可能推翻方案的问题。讨论后再勾选，把缺少的证据、要测的指标或需要访谈的人写入画布。" side={<div className="rule-chip"><CheckCircle2 size={17} />已讨论 {checkedPrompts.length} / 5</div>} />
             <div className="prompts-layout">
               <div className="prompt-accordion">
                 {promptGroups.map((group) => {
